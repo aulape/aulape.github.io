@@ -1,14 +1,14 @@
 {
-  "name": "Aprende a Programar",
-  "short_name": "Aprende a Programar",
-  "description": "Programação do zero, Pacote Office com foco em Excel, digitação com prática real, inglês e português do básico ao avançado. Grátis, com aulas em áudio.",
+  "name": "AulaPE v6 • 46 Cursos Gratuitos",
+  "short_name": "AulaPE",
+  "description": "AulaPE v6: 46 cursos gratuitos — ENEM, Concursos, Office, Línguas, Tecnologia e Gestão, com quiz, certificado de conclusão e currículo. @aulapeoficial",
   "lang": "pt-BR",
   "id": ".",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "background_color": "#f7f5ef",
-  "theme_color": "#14532d",
+  "background_color": "#050d1d",
+  "theme_color": "#050d1d",
   "icons": [
     {
       "src": "icon-192.png",

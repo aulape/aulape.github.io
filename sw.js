@@ -1,11 +1,11 @@
-/* Aprende a Programar - service worker simples e seguro.
+/* AulaPE - service worker simples e seguro.
    Network-first: sempre busca a versao nova; o cache e so reserva offline.
    Nao toca no progresso salvo (localStorage), que fica fora daqui. */
-const CACHE = "aprende-v2026-12-17-facebook";
+const CACHE = "aulape-v2026-12-20-v6-aulape-github-io";
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"]))
+      .then((cache) => cache.addAll(["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./aulape-logo.png"]))
       .then(() => self.skipWaiting())
   );
 });
@@ -20,7 +20,7 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin) return; // Supabase etc.: rede direta
   event.respondWith(
     fetch(req)
       .then((res) => {

@@ -4,17 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#050d1d" />
     <!-- Segurança: mesma CSP do _headers do site público (defesa em
          profundidade, caso o cabeçalho se perca numa republicação).
-         'unsafe-eval' é necessário: o Pyodide (Python no navegador)
-         chama eval() na inicialização para registrar suas funções
-         EM_ASM/EM_JS — testado em 17/12/2026, sem ele a prática de
-         Python não carrega. frame-ancestors não vai aqui porque meta
-         CSP ignora essa diretiva; ela fica no _headers. -->
-    <!-- connect-src inclui *.supabase.co: login (e-mail/senha + Google) e
-         sincronização do progresso. img-src inclui a foto do perfil Google.
-         O restante do endurecimento continua igual. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.googleusercontent.com; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; media-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+         connect-src inclui *.supabase.co: login seguro (Google ou
+         e-mail/senha). frame-ancestors não vai aqui porque meta CSP
+         ignora essa diretiva; ela fica no _headers. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.googleusercontent.com; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; media-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <!-- Empty inline icon: stops the browser fetching /favicon.ico, which
          lives outside the space's routes and fails auth. The public site
@@ -22,30 +18,29 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
     <link rel="icon" href="./favicon.ico" sizes="any" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <meta name="theme-color" content="#0B2456" />
     <meta name="mobile-web-app-capable" content="yes" />
     <link rel="apple-touch-icon" href="./icon-192.png" />
-    <title>Aprende do Zero — Aprende a Programar grátis: Python, TypeScript, Java, C#, PHP e IA</title>
-    <meta name="description" content="Aprenda grátis, do zero absoluto: 140 aulas em 16 matérias — Python, TypeScript, Java, C#, PHP, Inteligência Artificial, Pacote Office/Excel, digitação, inglês e português. Aulas em áudio, exercícios e app para Android e Windows." />
-    <link rel="canonical" href="https://aprendedozero.github.io/" />
+    <title>AulaPE v6 • 46 Cursos (ENEM, Concursos, Office, Línguas &amp; Tech)</title>
+    <meta name="description" content="AulaPE v6: 46 cursos gratuitos — Pacote Office, Línguas, Tecnologia & Dados, Comunicação & Gestão, Base Escolar & ENEM e Concursos — com aulas, Errado × Certo, dicas, quiz de 3 perguntas, certificado de conclusão e currículo montado do seu progresso. Cursos só para cadastrados. @aulapeoficial" />
+    <link rel="canonical" href="https://aulape.github.io/" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Aprende do Zero" />
-    <meta property="og:title" content="Aprende do Zero — Aprende a Programar grátis, do zero absoluto" />
-    <meta property="og:description" content="140 aulas em 16 matérias: Python, TypeScript, Java, C#, PHP, Inteligência Artificial, Pacote Office/Excel, digitação, inglês e português. Aulas em áudio, exercícios e app para Android e Windows." />
-    <meta property="og:url" content="https://aprendedozero.github.io/" />
-    <meta property="og:image" content="https://aprendedozero.github.io/icon-512.png" />
+    <meta property="og:site_name" content="AulaPE" />
+    <meta property="og:title" content="AulaPE v6 — 46 cursos gratuitos (ENEM, Concursos, Office, Línguas & Tech)" />
+    <meta property="og:description" content="46 cursos gratuitos: Pacote Office, Línguas, Tecnologia & Dados, Comunicação & Gestão, Base Escolar & ENEM e Concursos, com quiz, certificado de conclusão e currículo montado do seu progresso. @aulapeoficial" />
+    <meta property="og:url" content="https://aulape.github.io/" />
+    <meta property="og:image" content="https://aulape.github.io/aulape-logo.png" />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="512" />
-    <meta property="og:image:height" content="512" />
-    <meta property="og:image:alt" content="Logo do Aprende do Zero" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="Logo da AulaPE" />
     <meta property="og:locale" content="pt_BR" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Aprende do Zero — Aprende a Programar grátis, do zero absoluto" />
-    <meta name="twitter:description" content="140 aulas em 16 matérias: programação, IA, Pacote Office/Excel, digitação, inglês e português. Grátis, com app para Android e Windows." />
-    <meta name="twitter:image" content="https://aprendedozero.github.io/icon-512.png" />
-    <meta name="twitter:image:alt" content="Logo do Aprende do Zero" />
+    <meta name="twitter:title" content="AulaPE v6 — 46 cursos gratuitos" />
+    <meta name="twitter:description" content="ENEM, Concursos, Office, Línguas, Tecnologia e Gestão. 100% gratuito, com quiz, certificado de conclusão e @aulapeoficial." />
+    <meta name="twitter:image" content="https://aulape.github.io/aulape-logo.png" />
+    <meta name="twitter:image:alt" content="Logo da AulaPE" />
     
-  <link rel="stylesheet" crossorigin href="./assets/index-vgkfcz9n.css"><script type="module" crossorigin src="./assets/index-tgk21ma0.js"></script></head>
+  <link rel="stylesheet" crossorigin href="./assets/index-6x82jq1b.css"><script type="module" crossorigin src="./assets/index-m9jqcnrq.js"></script></head>
   <body>
     <div
       data-generated-space-root=""
