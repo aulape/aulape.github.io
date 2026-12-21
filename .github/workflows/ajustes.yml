@@ -1,0 +1,19 @@
+name: ajustes
+on:
+  push:
+    paths: [aulape-ajustes.zip]
+permissions:
+  contents: write
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o aulape-ajustes.zip
+          rm aulape-ajustes.zip .github/workflows/ajustes.yml
+          git config user.name aulape
+          git config user.email aulape@users.noreply.github.com
+          git add -A
+          git commit -m "Ajuste final de textos v7"
+          git push
