@@ -1,7 +1,7 @@
 /* AulaPE - service worker simples e seguro.
    Network-first: sempre busca a versao nova; o cache e so reserva offline.
    Nao toca no progresso salvo (localStorage), que fica fora daqui. */
-const CACHE = "aulape-v2026-12-20-v6-aulape-github-io";
+const CACHE = "aulape-v2026-12-20-v6-botoes-apps";
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE)
