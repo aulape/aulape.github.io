@@ -1,7 +1,7 @@
 {
-  "name": "AulaPE v6 • 46 Cursos Gratuitos",
+  "name": "AulaPE • 100 Cursos Gratuitos",
   "short_name": "AulaPE",
-  "description": "AulaPE v6: 46 cursos gratuitos — ENEM, Concursos, Office, Línguas, Tecnologia e Gestão, com quiz, certificado de conclusão e currículo. @aulapeoficial",
+  "description": "AulaPE: 100 cursos gratuitos de ENEM, Concursos, Office, Línguas, Tecnologia, Gestão, Design e Saúde, com quiz, certificado de conclusão e currículo. @aulapeoficial",
   "lang": "pt-BR",
   "id": ".",
   "start_url": ".",
@@ -27,6 +27,16 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "education"
+  ],
+  "shortcuts": [
+    {
+      "name": "Catálogo de cursos",
+      "short_name": "Cursos",
+      "url": "./cursos/"
     }
   ]
 }
