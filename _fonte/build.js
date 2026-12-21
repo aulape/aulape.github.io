@@ -58,8 +58,8 @@ if (uStart < 0 || uStart > hs) throw new Error("Função U() não encontrada");
 const existentes = eval(js.slice(uStart, hs) + "(" + js.slice(hs + 7, he) + ")");
 
 // ---------- 2. cursos novos ----------
-const c = (id, titulo, categoria, nivel, horas, icone, descricao, errado, certo, dica, linkExterno, aulas, quiz) => ({
-  id, titulo, categoria, nivel, horas, icone, descricao, errado, certo, dica, linkExterno,
+const c = (id, titulo, categoria, nivel, horas, icone, descricao, errado, certo, dica, linkExterno, aulas, quiz, revisadoEm) => ({
+  id, titulo, categoria, nivel, horas, icone, descricao, errado, certo, dica, linkExterno, revisadoEm: revisadoEm || "2026-12-21",
   aulas: aulas.map(([t, r]) => ({ titulo: t, resumo: r })),
   quiz: quiz.map(([pergunta, certa, e1, e2, explicacao]) => ({ pergunta, opcoes: [certa, e1, e2], correta: 0, explicacao })),
 });
@@ -130,6 +130,25 @@ js = js.replace("Aulas + quiz aprovado (2/3)", "Aulas + quiz aprovado (60% de ac
   .replace("aprove no quiz (2 de 3)", "aprove no quiz (60% de acertos)");
 if (!js.includes('"Design & Marketing"')) js = js.replace('"Concursos","Outra área"]', '"Concursos","Design & Marketing","Saúde & Bem-estar","Outra área"]');
 if (!/y>=Math\.ceil\(e\.quiz\.length\*\.6\)/.test(js)) throw new Error("Falha ao ajustar o limiar de aprovação do quiz");
+// Quiz: sortear 5 perguntas por tentativa (banco maior fica guardado nos dados).
+// window.__apSel e definido pelo aulape-plus.js; sem ele, usa o banco inteiro.
+{
+  const sel = "(window.__apSel?window.__apSel(e):e.quiz.map((T,E)=>E))";
+  const antes = js;
+  js = js.replace("e.quiz.forEach((T,E)=>{if(g[E]===T.correta)y++})",
+    sel + ".forEach((E)=>{if(g[E]===e.quiz[E].correta)y++})");
+  js = js.replace("quizOk:u.quizOk||y>=Math.ceil(e.quiz.length*.6)",
+    "quizOk:u.quizOk||y>=Math.ceil(" + sel + ".length*.6)");
+  js = js.replace("children:e.quiz.map((f,m)=>{let g=l[m]",
+    "children:e.quiz.map((f,m)=>{if(!" + sel + ".includes(m))return null;let g=l[m]");
+  js = js.replace('"Avaliação do Curso (3 Perguntas)"', '"Avaliação do Curso (5 Perguntas sorteadas)"');
+  js = js.replace('"Acerte 2 ou mais questões para liberar o certificado."',
+    '"Acerte pelo menos 60% das questões sorteadas para liberar o certificado."');
+  js = js.replace('className:`reading-prose ${p} text-slate-600 dark:text-slate-300 mt-1.5`',
+    'className:`reading-prose ${p} whitespace-pre-wrap text-slate-600 dark:text-slate-300 mt-1.5`');
+  if (js === antes || !js.includes("__apSel")) throw new Error("Falha no patch do sorteio do quiz");
+}
+
 const hash = parseInt(crypto.createHash("sha1").update(js).digest("hex").slice(0, 10), 16).toString(36).slice(0, 8).padEnd(8, "0");
 const novoBundle = `index-${hash}.js`;
 if (novoBundle !== bundleName) wr("assets/" + novoBundle, js);
@@ -175,8 +194,8 @@ const home = `<!doctype html>
     <meta property="og:title" content="${esc(TITULO)}" />
     <meta property="og:description" content="${esc(DESC)} @aulapeoficial" />
     <meta property="og:url" content="${SITE}/" />
-    <meta property="og:image" content="${SITE}/og-image.png" />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image" content="${SITE}/og-image.webp" />
+    <meta property="og:image:type" content="image/webp" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="AulaPE: ${N} cursos gratuitos com quiz e certificado" />
@@ -184,16 +203,17 @@ const home = `<!doctype html>
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="AulaPE: ${N} cursos gratuitos" />
     <meta name="twitter:description" content="ENEM, Concursos, Office, Línguas, Tecnologia, Gestão, Design e Saúde. 100% gratuito, com quiz e certificado de conclusão." />
-    <meta name="twitter:image" content="${SITE}/og-image.png" />
+    <meta name="twitter:image" content="${SITE}/og-image.webp" />
     <meta name="twitter:image:alt" content="AulaPE: ${N} cursos gratuitos com quiz e certificado" />
     <script type="application/ld+json">${ldjson({ "@context": "https://schema.org", "@graph": [
-      { "@type": "EducationalOrganization", "@id": SITE + "/#org", name: "AulaPE", url: SITE + "/", logo: SITE + "/aulape-logo.png", sameAs: ["https://www.instagram.com/aulapeoficial"] },
+      { "@type": "EducationalOrganization", "@id": SITE + "/#org", name: "AulaPE", url: SITE + "/", logo: SITE + "/aulape-logo.webp", sameAs: ["https://www.instagram.com/aulapeoficial"] },
       { "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: "AulaPE", inLanguage: "pt-BR", publisher: { "@id": SITE + "/#org" } },
       { "@type": "ItemList", name: "Cursos gratuitos da AulaPE", numberOfItems: N, itemListElement: cursos.map((k, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/cursos/${k.id}/`, name: k.titulo })) },
     ] })}</script>
     <style>@media (max-width:640px){input,select,textarea{font-size:16px!important}}</style>
     <link rel="stylesheet" crossorigin href="./assets/${cssName}">
     <script type="module" crossorigin src="./assets/${novoBundle}"></script>
+    <script defer src="./aulape-plus.js"></script>
   </head>
   <body>
     <!-- Conteúdo estático para buscadores e para quem está sem JavaScript; o app substitui tudo ao carregar. -->
@@ -236,8 +256,8 @@ const headCommon = (base, title, desc, canon, extra) => `<!doctype html>
 <link rel="icon" href="${base}favicon.ico" sizes="any"><link rel="apple-touch-icon" href="${base}icon-192.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="AulaPE"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canon}">
-<meta property="og:image" content="${SITE}/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${SITE}/og-image.png">
+<meta property="og:image" content="${SITE}/og-image.webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${SITE}/og-image.webp">
 ${extra}<link rel="stylesheet" href="${base}cursos/cursos.css"></head>`;
 
 for (const k of cursos) {
@@ -261,7 +281,7 @@ for (const k of cursos) {
 <div class="card ok"><h3>✓ Certo</h3><p>${esc(k.certo)}</p></div>
 <div class="card"><h3>💡 Dica</h3><p>${esc(k.dica)}</p></div>
 <p>Cadastre-se gratuitamente para fazer as aulas completas, responder ao quiz de ${k.quiz.length} perguntas e emitir o certificado de conclusão.</p>
-<a class="btn" href="../../">Entrar ou criar conta gratuita</a>
+<a class="btn" href="../../#/curso/${k.id}">Fazer este curso grátis</a>
 <p><a href="${esc(k.linkExterno)}" target="_blank" rel="noopener noreferrer">Saiba mais na fonte oficial</a></p>
 ${rel.length ? `<h2>Outros cursos de ${esc(k.categoria)}</h2><ul class="lista">${rel.map((x) => `<li><a href="../${x.id}/">${esc(x.titulo)}</a> (${esc(x.nivel)})</li>`).join("")}</ul>` : ""}
 </main><footer><a href="../">Todos os ${N} cursos</a> · AulaPE @aulapeoficial</footer></div></body></html>

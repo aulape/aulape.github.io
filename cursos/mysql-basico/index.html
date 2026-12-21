@@ -16,12 +16,14 @@
 <div class="chips"><span class="chip">Tecnologia &amp; Dados</span><span class="chip">Básico</span><span class="chip">⏱ 14h</span><span class="chip">Gratuito</span></div>
 <p>Modelagem relacional, criação de tabelas, tipos de dados e CRUD completo.</p>
 <h2>Prévia gratuita do curso</h2>
-<ol class="lista"><li><strong>Bancos, Tabelas e Tipos.</strong> Use INT, VARCHAR, DECIMAL, DATE e PRIMARY KEY.</li><li><strong>CRUD Essencial.</strong> INSERT, SELECT, UPDATE e DELETE com filtros WHERE.</li></ol>
+<ol class="lista"><li><strong>Bancos, Tabelas e Tipos.</strong> Use INT, VARCHAR, DECIMAL, DATE e PRIMARY KEY.</li><li><strong>CRUD Essencial.</strong> INSERT, SELECT, UPDATE e DELETE com filtros WHERE.</li><li><strong>Consultas com WHERE, ORDER BY e LIMIT.</strong> SELECT escolhe colunas, FROM indica a tabela e WHERE filtra linhas: SELECT nome, preco FROM produtos WHERE preco &lt; 50. ORDER BY ordena o resultado (ASC crescente, DESC decrescente) e LIMIT corta a quantidade de linhas — útil para 'os 10 mais caros': ORDER BY preco DESC LIMIT 10. Combine condições com AND e OR, usando parênteses para deixar a lógica clara. Texto em condição vai entre aspas simples: WHERE cidade = 'Recife'.
+Exemplo: SELECT nome FROM clientes WHERE cidade = 'Recife' ORDER BY nome;
+Exercício: escreva a consulta que lista nome e preço dos produtos acima de R$ 100, do mais caro para o mais barato, só os 5 primeiros.</li></ol>
 <div class="card err"><h3>✗ Errado (evite na prática)</h3><p>DELETE FROM clientes; -- Sem WHERE!</p></div>
 <div class="card ok"><h3>✓ Certo</h3><p>DELETE FROM clientes WHERE id = 15;</p></div>
 <div class="card"><h3>💡 Dica</h3><p>Sempre faça um SELECT com o mesmo WHERE antes de rodar UPDATE ou DELETE.</p></div>
-<p>Cadastre-se gratuitamente para fazer as aulas completas, responder ao quiz de 3 perguntas e emitir o certificado de conclusão.</p>
-<a class="btn" href="../../">Entrar ou criar conta gratuita</a>
+<p>Cadastre-se gratuitamente para fazer as aulas completas, responder ao quiz de 8 perguntas e emitir o certificado de conclusão.</p>
+<a class="btn" href="../../#/curso/mysql-basico">Fazer este curso grátis</a>
 <p><a href="https://dev.mysql.com/doc/" target="_blank" rel="noopener noreferrer">Saiba mais na fonte oficial</a></p>
 <h2>Outros cursos de Tecnologia &amp; Dados</h2><ul class="lista"><li><a href="../mysql-avancado/">MySQL Intermediário e Avançado</a> (Avançado)</li><li><a href="../logica/">Lógica de Programação</a> (Básico)</li><li><a href="../html-css/">HTML &amp; CSS na Prática</a> (Básico)</li><li><a href="../javascript/">JavaScript Essencial</a> (Intermediário)</li></ul>
 </main><footer><a href="../">Todos os 100 cursos</a> · AulaPE @aulapeoficial</footer></div></body></html>
