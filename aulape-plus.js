@@ -887,3 +887,20 @@
   }
   new MutationObserver(revisao).observe(document.documentElement, { childList: true, subtree: true });
 })();
+
+/* Acertos de texto: selo/banner v7 e denominadores do quiz sorteado */
+(function () {
+  function fix() {
+    document.querySelectorAll('span,p,h3,div').forEach(function (el) {
+      if (el.children.length) return;
+      var t = el.textContent;
+      var n = t.replace('AulaPE v6', 'AulaPE v7')
+               .replace('Avaliação (3 Perguntas)', 'Avaliação (5 Perguntas sorteadas)')
+               .replace(/(Melhor pontuação: \d+)\/\d+/, '$1/5')
+               .replace(/(Aprovado \(\d+)\/\d+(\))/, '$1/5$2');
+      if (n !== t) el.textContent = n;
+    });
+  }
+  new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true });
+  fix();
+})();
