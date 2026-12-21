@@ -9,6 +9,8 @@
    3. regrava o bundle com um novo nome (evita cache antigo) e atualiza o index.html;
    4. gera as páginas estáticas /cursos/<id>/ (SEO), o sitemap, o manifest e o service worker.
 
+  A aba Currículo fica em _fonte/curriculo.js (é inserida no bundle a cada build).
+
   Uso (na raiz do repositório):   node _fonte/build.js
   Para criar um curso novo: copie um bloco c(...) de _fonte/cursos-novos/ para
   _fonte/cursos-extra.js (formato abaixo) e rode o comando.
@@ -98,8 +100,28 @@ for (const k of cursos) {
 if (erros.length) { console.error("ERROS DE VALIDAÇÃO:\n" + erros.join("\n")); process.exit(1); }
 const N = cursos.length;
 
+// ---------- 3b. aba Currículo (código em _fonte/curriculo.js) ----------
+function fimDaFuncao(src, ini) {
+  let k = src.indexOf("}){", ini) + 2, d = 0, q = null, e2 = false;
+  for (; k < src.length; k++) {
+    const ch = src[k];
+    if (q) { if (e2) e2 = false; else if (ch === "\\") e2 = true; else if (ch === q) q = null; }
+    else if (ch === '"' || ch === "'" || ch === "`") q = ch;
+    else if (ch === "{") d++;
+    else if (ch === "}") { d--; if (d === 0) return k + 1; }
+  }
+  throw new Error("Fim da função vE não encontrado");
+}
+const CV_SRC = "/*CV-INICIO*/" + fs.readFileSync(path.join(__dirname, "curriculo.js"), "utf8").trim() + "/*CV-FIM*/";
 // ---------- 4. reescrever o bundle ----------
 js = js.slice(0, hs) + "var Hb=" + ascii(JSON.stringify(cursos)) + js.slice(he);
+{
+  const a1 = js.indexOf("/*CV-INICIO*/"), a2 = js.indexOf("/*CV-FIM*/");
+  if (a1 >= 0 && a2 > a1) js = js.slice(0, a1) + CV_SRC + js.slice(a2 + "/*CV-FIM*/".length);
+  else { const i0 = js.indexOf("function vE({"); if (i0 < 0) throw new Error("vE não encontrada"); js = js.slice(0, i0) + CV_SRC + js.slice(fimDaFuncao(js, i0)); }
+  js = js.replace(/ownerKey:y\?\?"guest",(?:accountEmail:y,)?accountName:Ib\(e\),/, 'ownerKey:y??"guest",accountEmail:y,accountName:Ib(e),');
+  if (!js.includes("accountEmail:y,accountName:Ib(e)")) throw new Error("Falha ao passar o e-mail para a aba Currículo");
+}
 js = js.replace(/"\d+ Cursos Estruturados"/g, `"${N} Cursos Estruturados"`).replace(/dos \d+ cursos/g, `dos ${N} cursos`);
 js = js.replace(/quizOk:u\.quizOk\|\|y>=(?:2|Math\.ceil\(e\.quiz\.length\*\.6\))/, "quizOk:u.quizOk||y>=Math.ceil(e.quiz.length*.6)");
 js = js.replace("ENEM, Concursos, Base Escolar, Office, Línguas, Tech & Gestão", "ENEM, Concursos, Office, Línguas, Tech, Gestão, Design & Saúde");
