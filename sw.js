@@ -1,11 +1,11 @@
 /* AulaPE - service worker simples e seguro.
    Network-first: sempre busca a versao nova; o cache e so reserva offline.
    Nao toca no progresso salvo (localStorage), que fica fora daqui. */
-const CACHE = "aulape-2026-12-21-100cursos-5qygxucc";
+const CACHE = "aulape-2026-12-25-extras-v71";
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./aulape-logo.webp", "./aulape-plus.js"]))
+      .then((cache) => cache.addAll(["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./aulape-logo.webp", "./aulape-plus.js", "./aulape-aulas.js", "./aulape-extras.js", "./paginas.css", "./simulados/", "./sobre/", "./privacidade/", "./termos/", "./contato/"]))
       .then(() => self.skipWaiting())
   );
 });

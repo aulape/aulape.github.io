@@ -122,3 +122,27 @@ Depois de publicar, confira: página inicial (catálogo com 100 cursos),
 - Segredo que vazar para o GitHub deve ser considerado comprometido:
   troque/revogue na hora, não basta apagar o arquivo depois.
 - Contas pessoais não entram aqui: este repositório é só do projeto AulaPE.
+
+## Atualização 25/12/2026 (v7.1 — melhorias gratuitas)
+
+- Páginas institucionais: `/sobre/`, `/privacidade/`, `/termos/`, `/contato/`
+  (geradas por `gerar-paginas.py`, fora do site; textos honestos, sem e-mail
+  pessoal, contato só pelas redes @aulapeoficial).
+- Simulados gratuitos sem cadastro: `/simulados/` (PMPE/Pernambuco, Português
+  para concursos, ENEM redação+matemática), 10 questões do banco real com
+  gabarito comentado (`simulados.js` + `dados.js` de cada simulado).
+- `aulape-extras.js`: ofensiva/meta/progresso geral, backup do progresso
+  (exportar/importar JSON com validação e mescla), compartilhar no WhatsApp
+  ao concluir, certificado frente+verso com QR de verificação (QR gerado no
+  aparelho, sem serviço externo), rodapé institucional e seção de videoaula.
+- `aulape-aulas.js`: títulos das 330 aulas (verso do certificado).
+- Trilhas de carreira: 11 trilhas com objetivo, ordem, carga horária total,
+  progresso, próximo passo e selo (em `aulape-plus.js`).
+- Videoaulas: ver `VIDEOAULAS.md` (verificadas via oEmbed; embed oficial com
+  fachada leve; download offline só de vídeo próprio/CC em `/videos/`).
+- AdSense: **adiado por decisão do Marcelo (25/12/2026)**; nenhum espaço de
+  anúncio no layout/código. Só o checklist futuro em `ADSENSE.md`.
+- SEO/divulgação: ver `SEO.md` (FAQ/JSON-LD/compartilhar nas 100 páginas,
+  IndexNow preparado, kit de divulgação).
+- APK Android v1.1: vídeos próprios offline (baixar/listar/apagar/assistir),
+  ponte `AulaPEApp` que só aceita MP4 de `aulape.github.io/videos/`.

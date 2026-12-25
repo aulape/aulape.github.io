@@ -38,15 +38,42 @@
   }
   indexar();
 
+  /* Trilhas de carreira: ordem pensada para vaga/objetivo, reaproveitando os
+     100 cursos existentes. objetivo = onde a trilha quer levar o aluno. */
   var TRILHAS = [
-    { nome: 'Auxiliar Administrativo', desc: 'Office + atendimento para vagas administrativas.',
-      cursos: ['word-basico', 'excel-basico', 'atendimento', 'outlook-email'] },
-    { nome: 'Primeiro Emprego', desc: 'Base de informática e comunicação para começar.',
-      cursos: ['informatica-basica', 'word-basico', 'gramatica', 'oratoria'] },
-    { nome: 'Tecnologia Inicial', desc: 'Primeiros passos para programar e publicar código.',
-      cursos: ['logica', 'html-css', 'javascript', 'git-github'] },
-    { nome: 'Concursos Base', desc: 'Matérias que caem em quase todo edital.',
-      cursos: ['port-concursos', 'rlm-concursos', 'informatica-concursos', 'matematica-concursos'] }
+    { nome: 'Auxiliar Administrativo', objetivo: 'Vagas administrativas e de escritório',
+      desc: 'Office + atendimento para vagas administrativas.',
+      cursos: ['informatica-basica', 'word-basico', 'excel-basico', 'outlook-email', 'atendimento', 'excel-intermediario'] },
+    { nome: 'Primeiro Emprego', objetivo: 'Primeira vaga, jovem aprendiz e estágio',
+      desc: 'Base de informática e comunicação para começar.',
+      cursos: ['informatica-basica', 'word-basico', 'gramatica', 'oratoria', 'atendimento'] },
+    { nome: 'Pacote Office Completo', objetivo: 'Dominar Word, Excel e PowerPoint para o trabalho',
+      desc: 'Do básico ao intermediário nas ferramentas mais pedidas nas vagas.',
+      cursos: ['word-basico', 'excel-basico', 'ppt-basico', 'outlook-email', 'word-intermediario', 'excel-intermediario'] },
+    { nome: 'Programação e Tecnologia', objetivo: 'Primeiros passos para programar e publicar código',
+      desc: 'Lógica, web, Python e banco de dados na ordem certa.',
+      cursos: ['logica', 'html-css', 'javascript', 'git-github', 'python-iniciantes', 'mysql-basico'] },
+    { nome: 'Dados e BI', objetivo: 'Analisar dados e montar relatórios/dashboards',
+      desc: 'Excel forte, Power BI, SQL e Python para dados.',
+      cursos: ['excel-intermediario', 'powerbi', 'mysql-basico', 'estatistica-dados', 'python-dados'] },
+    { nome: 'ENEM', objetivo: 'Aprovação no ENEM e entrada na faculdade',
+      desc: 'Matemática, redação, humanas, natureza e interpretação.',
+      cursos: ['interpretacao-texto', 'mat-enem', 'redacao-enem', 'humanas-enem', 'natureza-enem'] },
+    { nome: 'Concursos Base', objetivo: 'Concursos municipais, estaduais e federais (incl. PMPE)',
+      desc: 'Matérias que caem em quase todo edital.',
+      cursos: ['port-concursos', 'rlm-concursos', 'informatica-concursos', 'matematica-concursos', 'direito-constitucional'] },
+    { nome: 'Vendas e Atendimento', objetivo: 'Vagas de vendas, loja e atendimento ao cliente',
+      desc: 'Atender bem, vender e divulgar nas redes sociais.',
+      cursos: ['atendimento', 'oratoria', 'vendas-negociacao', 'marketing-digital', 'redes-sociais-conteudo'] },
+    { nome: 'Gestão e Negócios', objetivo: 'Abrir o próprio negócio ou liderar equipe',
+      desc: 'Empreendedorismo, MEI, finanças e gestão de projetos.',
+      cursos: ['empreendedorismo', 'mei-negocio', 'financas', 'gestao-projetos', 'lideranca-equipes'] },
+    { nome: 'Inglês para o Trabalho', objetivo: 'Usar inglês em vagas e atendimento',
+      desc: 'Do básico ao inglês de reuniões e entrevistas.',
+      cursos: ['ingles-basico', 'ingles-intermediario', 'ingles-negocios', 'redacao'] },
+    { nome: 'Saúde e Bem-estar', objetivo: 'Cuidar da saúde e apoiar quem está perto',
+      desc: 'Primeiros socorros, alimentação, mente e movimento.',
+      cursos: ['primeiros-socorros', 'nutricao-basica', 'saude-mental-bem-estar', 'atividade-fisica-saude'] }
   ];
 
   /* ---------------- utilidades ---------------- */
@@ -320,8 +347,8 @@
       else return;
     }
     painel.textContent = '';
-    painel.appendChild(el('h2', null, '🧭 Trilhas de estudo'));
-    painel.appendChild(el('p', 'ap-sub', 'Sequências prontas de cursos gratuitos. Conclua as aulas e o quiz de cada curso para avançar na trilha.'));
+    painel.appendChild(el('h2', null, '🧭 Trilhas de carreira'));
+    painel.appendChild(el('p', 'ap-sub', 'Sequências prontas de cursos gratuitos, na ordem para cada objetivo. Conclua as aulas e o quiz de cada curso para avançar; ao fechar a trilha, você ganha o selo e os certificados de cada curso.'));
     var grade = el('div', 'ap-trilhas');
     TRILHAS.forEach(function (tr) {
       var cursos = tr.cursos.map(function (id) { return POR_ID[id]; }).filter(Boolean);
@@ -330,9 +357,11 @@
       var completa = cursos.length > 0 && feitos.length === cursos.length;
       var card = el('div', 'ap-trilha');
       var h3 = el('h3', null, tr.nome);
-      if (completa) h3.appendChild(el('span', 'ap-selo', '🏆 Trilha concluída'));
+      if (completa) h3.appendChild(el('span', 'ap-selo', '🏆 Trilha de carreira concluída'));
       card.appendChild(h3);
-      card.appendChild(el('p', null, tr.desc));
+      card.appendChild(el('p', null, '🎯 ' + (tr.objetivo || tr.desc)));
+      var horasTot = cursos.reduce(function (a, c) { return a + (parseInt(c.horas, 10) || 0); }, 0);
+      card.appendChild(el('p', null, tr.desc + ' · ' + cursos.length + ' cursos · ' + horasTot + 'h no total'));
       var bar = el('div', 'ap-bar' + (completa ? ' ap-done' : ''));
       bar.setAttribute('role', 'progressbar'); bar.setAttribute('aria-valuenow', String(pct));
       bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', '100');
