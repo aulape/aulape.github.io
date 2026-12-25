@@ -1,12 +1,12 @@
 /* ============================================================================
-   AulaPE Plus v7.0 — camada cliente (Lote A+D) sobre o bundle React atual.
+   AulaPE Plus v7.1 — camada cliente (Lote A+D) sobre o bundle React atual.
    Vanilla JS, sem dependências. Carregar DEPOIS do bundle, com defer:
      <script defer src="./aulape-plus.js"></script>
    Compatível com a CSP atual (script-src 'self'; style-src 'unsafe-inline';
    connect-src 'self' https://*.supabase.co). NÃO usa eval nem scripts inline.
    Tudo é injeção DOM defensiva (MutationObserver): se um âncora não existir,
    o recurso simplesmente não aparece — login/catálogo/Currículo não quebram.
-   Recursos: selo v7.0 · links #/curso/<id> · trilhas · carta de apresentação
+   Recursos: selo v7.1 · links #/curso/<id> · trilhas · carta de apresentação
    + modelo Primeiro emprego · 1ª aula sem cadastro · #/verificar/<codigo> ·
    progresso sincronizado + emissão de certificado verificável (Supabase REST,
    ver SQL-SUPABASE.md) · GoatCounter desativado (placeholder no fim).
@@ -234,12 +234,12 @@
   style.textContent = css;
   (document.head || document.documentElement).appendChild(style);
 
-  /* ---------------- 1. selo v6.0 -> v7.0 ---------------- */
+  /* ---------------- 1. selo de versão -> v7.1 ---------------- */
   function seloVersao() {
-    $$('header span, header div, header p').forEach(function (n) {
+    $$('header span, header div, header p, header strong').forEach(function (n) {
       if (n.children.length) return;
-      if (n.textContent && n.textContent.indexOf('v6.0') >= 0) {
-        n.textContent = n.textContent.replace(/v6\.0/g, 'v7.0');
+      if (n.textContent && /v[67]\.0/.test(n.textContent)) {
+        n.textContent = n.textContent.replace(/v[67]\.0/g, 'v7.1');
       }
     });
   }
@@ -882,7 +882,7 @@
 
   /* API mínima p/ depuração/coordenador (sem dados sensíveis). */
   window.AulaPEPlus = {
-    versao: '7.0',
+    versao: '7.1',
     cursos: function () { return CURSOS.slice(); },
     certificados: certsLocais,
     sincronizar: sincronizar
@@ -920,10 +920,12 @@
 /* Acertos de texto: selo/banner v7 e denominadores do quiz sorteado */
 (function () {
   function fix() {
-    document.querySelectorAll('span,p,h3,div').forEach(function (el) {
+    document.querySelectorAll('span,p,h3,div,strong').forEach(function (el) {
       if (el.children.length) return;
       var t = el.textContent;
-      var n = t.replace('AulaPE v6', 'AulaPE v7')
+      var n = t.replace(/AulaPE v6(\.0)?/g, 'AulaPE v7.1')
+               .replace(/AulaPE v7(?!\.1)/g, 'AulaPE v7.1')
+               .replace(/v[67]\.0 • 100 Cursos/g, 'v7.1 • 100 Cursos')
                .replace('Avaliação (3 Perguntas)', 'Avaliação (5 Perguntas sorteadas)')
                .replace(/(Melhor pontuação: \d+)\/\d+/, '$1/5')
                .replace(/(Aprovado \(\d+)\/\d+(\))/, '$1/5$2');

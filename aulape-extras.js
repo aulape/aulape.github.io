@@ -647,26 +647,69 @@
     ancora.parentNode.insertBefore(sec, ancora);
   }
 
-  /* ---------------- rodapé institucional ---------------- */
+  /* ---------------- banner de instalar app ----------------
+     O banner do bundle fica no fluxo (não cobre nada); aqui só lembramos
+     o fechamento para ele não voltar a cada visita. */
+  function bannerInstalar() {
+    var fechado = false;
+    try { fechado = localStorage.getItem('aulape_install_banner_fechado') === '1'; } catch (e) {}
+    $$('div').forEach(function (d) {
+      if (d.children.length > 3) return;
+      var t = d.textContent || '';
+      if (t.indexOf('Instale o aplicativo') < 0 || t.indexOf('Instalar App') < 0) return;
+      /* sobe até o bloco azul inteiro (o que tem o gradiente) */
+      var bloco = d;
+      for (var i = 0; i < 4 && bloco.parentNode; i++) {
+        if (/bg-gradient/.test(bloco.className || '')) break;
+        bloco = bloco.parentNode;
+      }
+      if (fechado) { bloco.style.display = 'none'; return; }
+      if (bloco.getAttribute('data-apx-banner')) return;
+      bloco.setAttribute('data-apx-banner', '1');
+      $$('button', bloco).forEach(function (b) {
+        if ((b.textContent || '').trim() !== 'Fechar') return;
+        b.addEventListener('click', function () {
+          try { localStorage.setItem('aulape_install_banner_fechado', '1'); } catch (e) {}
+        });
+      });
+    });
+  }
+
+  /* ---------------- rodapé institucional ----------------
+     ATENÇÃO: o app rola dentro de [data-generated-space-root]
+     (position:fixed; inset:0; overflow:auto). Rodapé colado no <body>
+     cai no TOPO da tela, por cima do banner. Por isso ele entra como
+     último filho da raiz que rola: fluxo normal, fim do conteúdo.
+     O scan periódico recoloca se o React remover ao trocar de tela. */
   function rodape() {
-    if ($('#apx-rodape')) return;
-    var foot = el('footer'); foot.id = 'apx-rodape'; foot.setAttribute('data-aulape-plus', '1');
-    foot.style.cssText = 'max-width:72rem;margin:0 auto;padding:1rem;text-align:center;font-size:.85rem;opacity:.85';
+    var raiz = $('[data-generated-space-root]') || document.body;
+    var foot = $('#apx-rodape');
+    if (foot) {
+      if (foot.parentNode !== raiz) raiz.appendChild(foot);
+      else if (raiz.lastElementChild !== foot) raiz.appendChild(foot);
+      return;
+    }
+    foot = el('footer'); foot.id = 'apx-rodape'; foot.setAttribute('data-aulape-plus', '1');
+    foot.style.cssText = 'position:static;clear:both;max-width:72rem;margin:2rem auto 0;' +
+      'padding:1.25rem 1rem 6rem;text-align:center;font-size:.85rem;line-height:2;opacity:.85';
     var links = [['./sobre/', 'Sobre'], ['./privacidade/', 'Privacidade'], ['./termos/', 'Termos de Uso'],
                  ['./contato/', 'Contato'], ['./simulados/', 'Simulados gratuitos'], ['./cursos/', 'Catálogo de cursos']];
     links.forEach(function (l, i) {
       if (i) foot.appendChild(document.createTextNode(' · '));
-      var a = el('a', null, l[1]); a.href = l[0]; a.style.color = 'inherit';
+      var a = el('a', null, l[1]); a.href = l[0];
+      a.style.cssText = 'color:inherit;text-decoration:underline;text-underline-offset:3px;padding:.35rem .15rem';
       foot.appendChild(a);
     });
-    foot.appendChild(el('div', null, 'AulaPE — 100 cursos gratuitos com certificado · @aulapeoficial'));
-    document.body.appendChild(foot);
+    var linha = el('div', null, 'AulaPE — 100 cursos gratuitos com certificado · @aulapeoficial');
+    linha.style.lineHeight = '1.5';
+    foot.appendChild(linha);
+    raiz.appendChild(foot);
   }
 
   /* ---------------- boot ---------------- */
   var scanTimer = null;
   function scan() {
-    try { painel(); compartilharNaConclusao(); secaoVideo(); rodape(); }
+    try { painel(); compartilharNaConclusao(); secaoVideo(); bannerInstalar(); rodape(); }
     catch (e) { /* nunca quebrar o app por causa da camada Extras */ }
   }
   function agendarScan() { clearTimeout(scanTimer); scanTimer = setTimeout(scan, 200); }
