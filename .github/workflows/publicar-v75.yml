@@ -1,0 +1,22 @@
+name: publicar-v75
+on:
+  push:
+    paths:
+      - "aulape-v75-publicar.zip"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar v7.5 por cima e limpar
+        run: |
+          unzip -o aulape-v75-publicar.zip
+          rm -f aulape-v75-publicar.zip .github/workflows/publicar-v75.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "aulape v7.5: 14 simulados, 9 aulas praticas e laboratorios programar, montar e formatar PC; sitemap 165 URLs"
+          git push
