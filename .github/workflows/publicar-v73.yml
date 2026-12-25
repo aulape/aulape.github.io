@@ -1,0 +1,22 @@
+name: publicar-v73
+on:
+  push:
+    paths:
+      - "aulape-v73-publicar.zip"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar v7.3 por cima e limpar
+        run: |
+          unzip -o aulape-v73-publicar.zip
+          rm -f aulape-v73-publicar.zip .github/workflows/publicar-v73.yml assets/index-5qygxucc.js
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "aulape v7.3: rebrand (logo livro+sol, creme/verde-petroleo/coral, modo escuro) + 27 cursos Emprego CLT e 2 trilhas (127 cursos)"
+          git push
