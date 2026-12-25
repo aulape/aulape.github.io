@@ -122,7 +122,7 @@ js = js.slice(0, hs) + "var Hb=" + ascii(JSON.stringify(cursos)) + js.slice(he);
   js = js.replace(/ownerKey:y\?\?"guest",(?:accountEmail:y,)?accountName:Ib\(e\),/, 'ownerKey:y??"guest",accountEmail:y,accountName:Ib(e),');
   if (!js.includes("accountEmail:y,accountName:Ib(e)")) throw new Error("Falha ao passar o e-mail para a aba Currículo");
 }
-js = js.replace(/"\d+ Cursos Estruturados"/g, `"${N} Cursos Estruturados"`).replace(/dos \d+ cursos/g, `dos ${N} cursos`);
+js = js.replace(/"\d+\+? [Cc]ursos[^"]*"/g, '"100+ cursos gratuitos"').replace(/dos (mais de )?\d+ cursos/g, "dos mais de 100 cursos");
 js = js.replace(/quizOk:u\.quizOk\|\|y>=(?:2|Math\.ceil\(e\.quiz\.length\*\.6\))/, "quizOk:u.quizOk||y>=Math.ceil(e.quiz.length*.6)");
 js = js.replace("ENEM, Concursos, Base Escolar, Office, Línguas, Tech & Gestão", "ENEM, Concursos, Office, Línguas, Tech, Gestão, Design & Saúde");
 js = js.replace("Aulas + quiz aprovado (2/3)", "Aulas + quiz aprovado (60% de acertos)")
@@ -161,14 +161,14 @@ const iso = (h) => "PT" + parseInt(h, 10) + "H";
 const slugCat = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, "e").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 // ---------- 6. index.html ----------
-const TITULO = `AulaPE • ${N} cursos gratuitos com certificado (ENEM, Concursos e Tech)`;
-const DESC = `${N} cursos gratuitos de ENEM, Concursos, Office, Línguas, Tecnologia, Gestão, Design e Saúde, com quiz, certificado e currículo montado do seu progresso.`;
+const TITULO = `aulape • Mais de 100 cursos gratuitos com certificado (ENEM, Concursos, Tech e Emprego CLT)`;
+const DESC = `Mais de 100 cursos gratuitos de ENEM, Concursos, Tecnologia, Office, Línguas e preparo para o emprego CLT, com aulas, videoaulas, quiz, certificado verificável e currículo montado do seu progresso. Feito em Pernambuco para todo o Brasil.`;
 const CSP = (indexOld.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1];
-const fallback = `<main style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;background:#050d1d;color:#e6edf7;min-height:100vh;line-height:1.5">
-<h1 style="font-size:1.6rem;margin:0 0 8px">AulaPE: ${N} cursos gratuitos</h1>
-<p style="margin:0 0 16px">ENEM, Concursos, Office, Línguas, Tecnologia, Gestão, Design e Saúde, com aulas, quiz, certificado de conclusão e currículo montado do seu progresso. Carregando…</p>
-<p style="margin:0 0 16px"><a style="color:#7dd3fc" href="./cursos/">Ver o catálogo completo de cursos</a></p>
-${categorias.map((cat) => `<h2 style="font-size:1.1rem;margin:16px 0 4px">${esc(cat)}</h2><ul style="margin:0;padding-left:20px">${porCategoria[cat].map((k) => `<li><a style="color:#7dd3fc" href="./cursos/${k.id}/">${esc(k.titulo)}</a> (${esc(k.nivel)}, ${esc(k.horas)})</li>`).join("")}</ul>`).join("\n")}
+const fallback = `<main style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;background:#FFF8EC;color:#173A36;min-height:100vh;line-height:1.5">
+<h1 style="font-size:1.6rem;margin:0 0 8px">aulape: mais de 100 cursos gratuitos</h1>
+<p style="margin:0 0 16px">ENEM, Concursos, Tecnologia, Office, Línguas e preparo para o emprego CLT, com aulas, videoaulas, quiz, certificado verificável e currículo montado do seu progresso. Carregando…</p>
+<p style="margin:0 0 16px"><a style="color:#B93A17" href="./cursos/">Ver o catálogo completo de cursos</a></p>
+${categorias.map((cat) => `<h2 style="font-size:1.1rem;margin:16px 0 4px">${esc(cat)}</h2><ul style="margin:0;padding-left:20px">${porCategoria[cat].map((k) => `<li><a style="color:#B93A17" href="./cursos/${k.id}/">${esc(k.titulo)}</a> (${esc(k.nivel)}, ${esc(k.horas)})</li>`).join("")}</ul>`).join("\n")}
 </main>`;
 const home = `<!doctype html>
 <html lang="pt-BR">
@@ -176,11 +176,12 @@ const home = `<!doctype html>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#050d1d" />
+    <meta name="theme-color" content="#0B4F4A" />
     <!-- Segurança: mesma CSP do _headers (defesa em profundidade). frame-ancestors só vale no cabeçalho HTTP. -->
     <meta http-equiv="Content-Security-Policy" content="${CSP}" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="icon" type="image/svg+xml" href="./aulape-icon.svg" />
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
     <link rel="icon" href="./favicon.ico" sizes="any" />
     <link rel="manifest" href="./manifest.webmanifest" />
@@ -198,22 +199,27 @@ const home = `<!doctype html>
     <meta property="og:image:type" content="image/webp" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="AulaPE: ${N} cursos gratuitos com quiz e certificado" />
+    <meta property="og:image:alt" content="aulape: mais de 100 cursos gratuitos com quiz e certificado verificável" />
     <meta property="og:locale" content="pt_BR" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="AulaPE: ${N} cursos gratuitos" />
+    <meta name="twitter:title" content="aulape: mais de 100 cursos gratuitos" />
     <meta name="twitter:description" content="ENEM, Concursos, Office, Línguas, Tecnologia, Gestão, Design e Saúde. 100% gratuito, com quiz e certificado de conclusão." />
     <meta name="twitter:image" content="${SITE}/og-image.webp" />
-    <meta name="twitter:image:alt" content="AulaPE: ${N} cursos gratuitos com quiz e certificado" />
+    <meta name="twitter:image:alt" content="aulape: mais de 100 cursos gratuitos com quiz e certificado verificável" />
     <script type="application/ld+json">${ldjson({ "@context": "https://schema.org", "@graph": [
-      { "@type": "EducationalOrganization", "@id": SITE + "/#org", name: "AulaPE", url: SITE + "/", logo: SITE + "/aulape-logo.webp", sameAs: ["https://www.instagram.com/aulapeoficial"] },
-      { "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: "AulaPE", inLanguage: "pt-BR", publisher: { "@id": SITE + "/#org" } },
-      { "@type": "ItemList", name: "Cursos gratuitos da AulaPE", numberOfItems: N, itemListElement: cursos.map((k, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/cursos/${k.id}/`, name: k.titulo })) },
+      { "@type": "EducationalOrganization", "@id": SITE + "/#org", name: "aulape", url: SITE + "/", logo: SITE + "/aulape-logo.png", sameAs: ["https://www.instagram.com/aulapeoficial"] },
+      { "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: "aulape", inLanguage: "pt-BR", publisher: { "@id": SITE + "/#org" } },
+      { "@type": "ItemList", name: "Cursos gratuitos da aulape", numberOfItems: N, itemListElement: cursos.map((k, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/cursos/${k.id}/`, name: k.titulo })) },
     ] })}</script>
     <style>@media (max-width:640px){input,select,textarea{font-size:16px!important}}</style>
     <link rel="stylesheet" crossorigin href="./assets/${cssName}">
     <script type="module" crossorigin src="./assets/${novoBundle}"></script>
-    <script defer src="./aulape-plus.js"></script>
+    <script defer src="./aulape-plus.js?v=7.3"></script>
+    <script defer src="./aulape-aulas.js"></script>
+    <script defer src="./aulape-videos.js"></script>
+    <script defer src="./aulape-extras.js?v=7.3"></script>
+    <link rel="stylesheet" href="./aulape-rebrand.css?v=7.3">
+    <script defer src="./aulape-rebrand.js?v=7.3"></script>
   </head>
   <body>
     <!-- Conteúdo estático para buscadores e para quem está sem JavaScript; o app substitui tudo ao carregar. -->
@@ -226,8 +232,8 @@ ${fallback}
 wr("index.html", home);
 
 // ---------- 7. páginas estáticas de cursos ----------
-wr("cursos/cursos.css", `:root{--bg:#f7f9fc;--fg:#0f172a;--mut:#475569;--card:#fff;--bd:#dbe3ee;--ac:#1d4ed8;--ac2:#0e7490}
-@media (prefers-color-scheme:dark){:root{--bg:#050d1d;--fg:#e6edf7;--mut:#a9b8cf;--card:#0d1830;--bd:#1f2f52;--ac:#7dd3fc;--ac2:#67e8f9}}
+wr("cursos/cursos.css", `:root{--bg:#FFF8EC;--fg:#173A36;--mut:#4C625E;--card:#fff;--bd:#EBDCC0;--ac:#B93A17;--ac2:#0B4F4A}
+@media (prefers-color-scheme:dark){:root{--bg:#05201C;--fg:#F3EAD8;--mut:#B9CFC6;--card:#0A2E29;--bd:#17463F;--ac:#FFB59A;--ac2:#8FE3C8}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 a{color:var(--ac)}a:focus-visible,.btn:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
@@ -242,19 +248,19 @@ h1{font-size:1.7rem;line-height:1.25;margin:.2em 0}h2{font-size:1.15rem;margin:1
 .card h3{margin:.1em 0 .3em;font-size:1rem}.card p{margin:.2em 0;color:var(--mut)}
 .err{border-left:4px solid #dc2626}.ok{border-left:4px solid #16a34a}
 .btn{display:inline-block;background:var(--ac);color:#fff;font-weight:800;padding:12px 20px;border-radius:14px;text-decoration:none;margin:12px 0}
-@media (prefers-color-scheme:dark){.btn{color:#04111f}}
+@media (prefers-color-scheme:dark){.btn{color:#fff;background:#B93A17}}
 ul.lista{padding-left:20px}ul.lista li{margin:4px 0}
 footer{margin-top:40px;font-size:.85rem;color:var(--mut)}
 `);
-const hdr = (base) => `<header class="top"><img src="${base}aulape-logo.png" alt="" width="36" height="36"><a href="${base}">AulaPE</a></header>`;
+const hdr = (base) => `<header class="top"><img src="${base}aulape-logo.webp" alt="" width="36" height="36"><a href="${base}">aula<span style="color:#B93A17">pe</span></a></header>`;
 const headCommon = (base, title, desc, canon, extra) => `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#050d1d">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0B4F4A">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canon}">
 <link rel="icon" href="${base}favicon.ico" sizes="any"><link rel="apple-touch-icon" href="${base}icon-192.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="AulaPE"><meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website"><meta property="og:site_name" content="aulape"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canon}">
 <meta property="og:image" content="${SITE}/og-image.webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${SITE}/og-image.webp">
@@ -262,13 +268,13 @@ ${extra}<link rel="stylesheet" href="${base}cursos/cursos.css"></head>`;
 
 for (const k of cursos) {
   const canon = `${SITE}/cursos/${k.id}/`;
-  const desc = `${k.descricao} Curso gratuito ${k.nivel.toLowerCase()} de ${k.horas}, com quiz e certificado de conclusão na AulaPE.`;
+  const desc = `${k.descricao} Curso gratuito ${k.nivel.toLowerCase()} de ${k.horas}, com quiz e certificado de conclusão na aulape.`;
   const ld = { "@context": "https://schema.org", "@type": "Course", name: k.titulo, description: k.descricao, url: canon, inLanguage: "pt-BR", educationalLevel: k.nivel, timeRequired: iso(k.horas), isAccessibleForFree: true,
-    provider: { "@type": "EducationalOrganization", name: "AulaPE", url: SITE + "/" }, offers: { "@type": "Offer", category: "Free", price: "0", priceCurrency: "BRL" } };
+    provider: { "@type": "EducationalOrganization", name: "aulape", url: SITE + "/" }, offers: { "@type": "Offer", category: "Free", price: "0", priceCurrency: "BRL" } };
   const bread = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-    { "@type": "ListItem", position: 1, name: "AulaPE", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "Cursos", item: SITE + "/cursos/" }, { "@type": "ListItem", position: 3, name: k.titulo, item: canon }] };
+    { "@type": "ListItem", position: 1, name: "aulape", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "Cursos", item: SITE + "/cursos/" }, { "@type": "ListItem", position: 3, name: k.titulo, item: canon }] };
   const rel = porCategoria[k.categoria].filter((x) => x.id !== k.id).slice(0, 4);
-  const html = headCommon("../../", `${k.titulo}: curso gratuito com certificado | AulaPE`, desc, canon,
+  const html = headCommon("../../", `${k.titulo}: curso gratuito com certificado | aulape`, desc, canon,
     `<script type="application/ld+json">${ldjson(ld)}</script><script type="application/ld+json">${ldjson(bread)}</script>`) + `
 <body><div class="wrap">${hdr("../../")}
 <nav class="bc" aria-label="Você está em"><a href="../../">Início</a> › <a href="../">Cursos</a> › ${esc(k.titulo)}</nav>
@@ -284,26 +290,29 @@ for (const k of cursos) {
 <a class="btn" href="../../#/curso/${k.id}">Fazer este curso grátis</a>
 <p><a href="${esc(k.linkExterno)}" target="_blank" rel="noopener noreferrer">Saiba mais na fonte oficial</a></p>
 ${rel.length ? `<h2>Outros cursos de ${esc(k.categoria)}</h2><ul class="lista">${rel.map((x) => `<li><a href="../${x.id}/">${esc(x.titulo)}</a> (${esc(x.nivel)})</li>`).join("")}</ul>` : ""}
-</main><footer><a href="../">Todos os ${N} cursos</a> · AulaPE @aulapeoficial</footer></div></body></html>
+</main><footer><a href="../">Todos os cursos</a> · aulape @aulapeoficial · © 2026 aulape · Feito com orgulho em Pernambuco</footer></div></body></html>
 `;
   wr(`cursos/${k.id}/index.html`, html);
 }
-const cat = headCommon("../", `Catálogo: ${N} cursos gratuitos com certificado | AulaPE`, DESC, SITE + "/cursos/", "") + `
+const cat = headCommon("../", `Catálogo: mais de 100 cursos gratuitos com certificado | aulape`, DESC, SITE + "/cursos/", "") + `
 <body><div class="wrap">${hdr("../")}
 <nav class="bc" aria-label="Você está em"><a href="../">Início</a> › Cursos</nav>
-<main><h1>${N} cursos gratuitos da AulaPE</h1><p>Escolha uma área, veja a prévia de cada curso e cadastre-se de graça para fazer as aulas, o quiz e emitir o certificado.</p>
+<main><h1>Mais de 100 cursos gratuitos da aulape</h1><p>Escolha uma área, veja a prévia de cada curso e cadastre-se de graça para fazer as aulas, o quiz e emitir o certificado.</p>
 ${categorias.map((ct) => `<h2 id="${slugCat(ct)}">${esc(ct)}</h2><ul class="lista">${porCategoria[ct].map((k) => `<li>${k.icone} <a href="${k.id}/">${esc(k.titulo)}</a> (${esc(k.nivel)}, ${esc(k.horas)})</li>`).join("")}</ul>`).join("\n")}
 <a class="btn" href="../">Entrar ou criar conta gratuita</a></main>
-<footer>AulaPE @aulapeoficial</footer></div></body></html>
+<footer>aulape @aulapeoficial · © 2026 aulape · Feito com orgulho em Pernambuco</footer></div></body></html>
 `;
 wr("cursos/index.html", cat);
 
 // ---------- 8. sitemap, manifest, service worker ----------
 const urls = [[SITE + "/", "1.0", "weekly"], [SITE + "/cursos/", "0.9", "weekly"], ...cursos.map((k) => [`${SITE}/cursos/${k.id}/`, "0.7", "monthly"])];
-wr("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<!-- AulaPE: ${N} cursos gratuitos; gerado por _fonte/build.js -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, p, f]) => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${HOJE}</lastmod>\n    <changefreq>${f}</changefreq>\n    <priority>${p}</priority>\n  </url>`).join("\n")}\n</urlset>\n`);
+wr("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<!-- aulape: mais de 100 cursos gratuitos (${N} no catalogo); gerado por _fonte/build.js -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, p, f]) => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${HOJE}</lastmod>\n    <changefreq>${f}</changefreq>\n    <priority>${p}</priority>\n  </url>`).join("\n")}\n</urlset>\n`);
 const man = JSON.parse(rd("manifest.webmanifest"));
-man.name = `AulaPE • ${N} Cursos Gratuitos`;
-man.description = `AulaPE: ${N} cursos gratuitos de ENEM, Concursos, Office, Línguas, Tecnologia, Gestão, Design e Saúde, com quiz, certificado de conclusão e currículo. @aulapeoficial`;
+man.name = `aulape • Mais de 100 Cursos Gratuitos`;
+man.description = `aulape: mais de 100 cursos gratuitos de ENEM, Concursos, Tecnologia e Emprego CLT, com quiz, certificado verificável e currículo. @aulapeoficial`;
+man.short_name = "aulape";
+man.background_color = "#FFF8EC";
+man.theme_color = "#0B4F4A";
 man.categories = ["education"];
 man.shortcuts = [{ name: "Catálogo de cursos", short_name: "Cursos", url: "./cursos/" }];
 wr("manifest.webmanifest", JSON.stringify(man, null, 2) + "\n");

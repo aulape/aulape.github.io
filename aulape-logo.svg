@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="aulape — livro aberto abraçando um sol">
+  <title>aulape</title>
+  <defs>
+    <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E4572E"/>
+      <stop offset="1" stop-color="#E9B44C"/>
+    </linearGradient>
+    <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF8EC"/>
+      <stop offset="1" stop-color="#FFF1D6"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#fundo)"/>
+  <circle cx="120" cy="110" r="92" fill="#FFFFFF" opacity="0.45"/>
+  <g stroke="#E9B44C" stroke-width="7" stroke-linecap="round">
+    <line x1="74" y1="92" x2="61" y2="92"/>
+    <line x1="80" y1="66" x2="71" y2="57"/>
+    <line x1="99" y1="48" x2="94" y2="36"/>
+    <line x1="120" y1="46" x2="120" y2="33"/>
+    <line x1="141" y1="48" x2="146" y2="36"/>
+    <line x1="160" y1="66" x2="169" y2="57"/>
+    <line x1="166" y1="92" x2="179" y2="92"/>
+  </g>
+  <circle cx="120" cy="92" r="37" fill="url(#sol)"/>
+  <path d="M120 138 Q82 118 36 122 L36 190 Q80 184 120 202 Z" fill="#0B4F4A"/>
+  <path d="M120 138 Q158 118 204 122 L204 190 Q160 184 120 202 Z" fill="#083F3A"/>
+  <path d="M120 146 Q84 128 47 131 L47 181 Q84 175 120 192 Z" fill="#FFFFFF"/>
+  <path d="M120 146 Q156 128 193 131 L193 181 Q156 175 120 192 Z" fill="#FFFBF2"/>
+  <g stroke="#12836F" stroke-width="4.5" stroke-linecap="round" opacity="0.55">
+    <line x1="58" y1="148" x2="108" y2="152"/>
+    <line x1="58" y1="159" x2="108" y2="163"/>
+    <line x1="58" y1="170" x2="108" y2="174"/>
+    <line x1="132" y1="152" x2="182" y2="148"/>
+    <line x1="132" y1="163" x2="182" y2="159"/>
+    <line x1="132" y1="174" x2="182" y2="170"/>
+  </g>
+  <line x1="120" y1="140" x2="120" y2="200" stroke="#083F3A" stroke-width="5"/>
+</svg>

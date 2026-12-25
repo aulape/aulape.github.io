@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="aulape">
+  <title>aulape</title>
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12836F"/>
+      <stop offset="1" stop-color="#083F3A"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="52" fill="url(#fundo)"/>
+  <text x="112" y="178" text-anchor="middle" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="190" font-weight="900" fill="#FFFFFF">a</text>
+  <circle cx="186" cy="178" r="17" fill="#E4572E"/>
+</svg>

@@ -1,5 +1,5 @@
 /* ============================================================================
-   AulaPE Extras v7.1 (25/12/2026) — camada cliente sobre o app + aulape-plus.js.
+   AulaPE Extras v7.3 (25/12/2026) — camada cliente sobre o app + aulape-plus.js.
    Vanilla JS, sem dependências e sem serviço externo. Carregar DEPOIS do
    bundle e do aulape-plus.js, com defer. Compatível com a CSP atual
    (script-src 'self'; style-src 'unsafe-inline'). Injeção DOM defensiva:
@@ -248,16 +248,16 @@
       '<title>Certificado — ' + escHtml(curso.titulo) + ' — AulaPE</title><style>' +
       '@page{size:A4 landscape;margin:0}*{box-sizing:border-box}body{margin:0;font-family:Georgia,"Times New Roman",serif;color:#0f172a}' +
       '.pagina{width:297mm;height:210mm;padding:16mm 18mm;page-break-after:always;position:relative;background:#fff}' +
-      '.moldura{border:3px solid #4338ca;outline:1px solid #a5b4fc;outline-offset:5px;height:100%;padding:10mm 14mm;text-align:center}' +
-      'h1{font-size:30pt;margin:4mm 0 2mm;color:#312e81}h2{font-size:17pt;margin:0 0 5mm;color:#312e81;text-align:left}' +
+      '.moldura{border:3px solid #0B4F4A;outline:1px solid #E9B44C;outline-offset:5px;height:100%;padding:10mm 14mm;text-align:center}' +
+      'h1{font-size:30pt;margin:4mm 0 2mm;color:#083F3A}h2{font-size:17pt;margin:0 0 5mm;color:#083F3A;text-align:left}' +
       '.nome{font-size:24pt;font-weight:bold;margin:6mm 0;border-bottom:1px solid #cbd5e1;padding-bottom:3mm}' +
-      '.curso{font-size:19pt;font-weight:bold;color:#4338ca}.txt{font-size:12.5pt;line-height:1.55}' +
+      '.curso{font-size:19pt;font-weight:bold;color:#0B4F4A}.txt{font-size:12.5pt;line-height:1.55}' +
       '.rodape{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8mm;font-size:10.5pt;text-align:left}' +
       '.verso{text-align:left;font-family:system-ui,sans-serif}.verso ol{font-size:12pt;line-height:1.7;margin:3mm 0 5mm}' +
       '.grade{display:flex;gap:10mm}.grade>div:first-child{flex:1}.qr{text-align:center;font-size:9.5pt;word-break:break-all;max-width:52mm}' +
       '.selo{font-size:10pt;letter-spacing:2px;text-transform:uppercase;color:#64748b}' +
       '@media print{.noprint{display:none}}' +
-      '.noprint{position:fixed;top:10px;right:10px;z-index:9}.noprint button{background:#4338ca;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer}' +
+      '.noprint{position:fixed;top:10px;right:10px;z-index:9}.noprint button{background:#0B4F4A;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer}' +
       '</style></head><body>' +
       '<div class="noprint"><button onclick="window.print()">Imprimir / salvar em PDF</button></div>' +
       /* FRENTE */
@@ -685,27 +685,38 @@
     var raiz = $('[data-generated-space-root]') || document.body;
     var foot = $('#apx-rodape');
     if (foot) {
-      if (foot.parentNode !== raiz) raiz.appendChild(foot);
-      else if (raiz.lastElementChild !== foot) raiz.appendChild(foot);
+      if (foot.parentNode !== raiz || raiz.lastElementChild !== foot) raiz.appendChild(foot);
       return;
     }
     foot = el('footer'); foot.id = 'apx-rodape'; foot.setAttribute('data-aulape-plus', '1');
-    foot.style.cssText = 'position:static;clear:both;max-width:72rem;margin:2rem auto 0;' +
-      'padding:1.25rem 1rem 6rem;text-align:center;font-size:.85rem;line-height:2;opacity:.85';
-    var links = [['./sobre/', 'Sobre'], ['./privacidade/', 'Privacidade'], ['./termos/', 'Termos de Uso'],
-                 ['./contato/', 'Contato'], ['./simulados/', 'Simulados gratuitos'], ['./cursos/', 'Catálogo de cursos']];
-    links.forEach(function (l, i) {
-      if (i) foot.appendChild(document.createTextNode(' · '));
-      var a = el('a', null, l[1]); a.href = l[0];
-      a.style.cssText = 'color:inherit;text-decoration:underline;text-underline-offset:3px;padding:.35rem .15rem';
-      foot.appendChild(a);
+    var grid = el('div', 'rb-foot-grid');
+    var colMarca = el('div');
+    var marca = el('div', 'rb-foot-marca');
+    marca.appendChild(document.createTextNode('aula'));
+    var pe = el('span', 'rb-pe', 'pe'); marca.appendChild(pe);
+    colMarca.appendChild(marca);
+    colMarca.appendChild(el('p', 'rb-foot-desc',
+      'Mais de 100 cursos gratuitos com certificado, feitos em Pernambuco para todo o Brasil. @aulapeoficial'));
+    grid.appendChild(colMarca);
+    [['Aprenda', [['./cursos/', 'Cursos'], ['./simulados/', 'Simulados gratuitos'],
+                  ['./cursos/', 'Trilhas de carreira'], ['./sobre/', 'Certificado']]],
+     ['Institucional', [['./sobre/', 'Sobre'], ['./privacidade/', 'Privacidade'],
+                        ['./termos/', 'Termos de Uso'], ['./contato/', 'Contato']]]
+    ].forEach(function (col) {
+      var d = el('div');
+      d.appendChild(el('h3', null, col[0]));
+      var ul = el('ul');
+      col[1].forEach(function (l) {
+        var li = el('li'); var a = el('a', null, l[1]); a.href = l[0];
+        li.appendChild(a); ul.appendChild(li);
+      });
+      d.appendChild(ul); grid.appendChild(d);
     });
-    var linha = el('div', null, 'AulaPE — 100 cursos gratuitos com certificado · @aulapeoficial');
-    linha.style.lineHeight = '1.5';
-    foot.appendChild(linha);
+    foot.appendChild(grid);
+    foot.appendChild(el('div', 'rb-foot-base',
+      '© 2026 aulape · Feito com orgulho em Pernambuco'));
     raiz.appendChild(foot);
   }
-
   /* ---------------- boot ---------------- */
   var scanTimer = null;
   function scan() {
@@ -728,7 +739,7 @@
   else boot();
 
   window.AulaPEExtras = {
-    versao: '7.1',
+    versao: '7.3',
     qrSvg: qrSvg,
     certificadoHtml: function (cursoId, nome, codigo) {
       var c = porId()[cursoId]; return c ? certificadoHtml(c, nome || nomeAluno(), codigo || certs()[cursoId] || '') : null;

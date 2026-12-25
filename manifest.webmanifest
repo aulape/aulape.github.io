@@ -1,14 +1,14 @@
 {
-  "name": "AulaPE • 100 Cursos Gratuitos",
-  "short_name": "AulaPE",
-  "description": "AulaPE: 100 cursos gratuitos de ENEM, Concursos, Office, Línguas, Tecnologia, Gestão, Design e Saúde, com quiz, certificado de conclusão e currículo. @aulapeoficial",
+  "name": "aulape • Mais de 100 Cursos Gratuitos",
+  "short_name": "aulape",
+  "description": "aulape: mais de 100 cursos gratuitos de ENEM, Concursos, Tecnologia e Emprego CLT, com quiz, certificado verificável e currículo. @aulapeoficial",
   "lang": "pt-BR",
   "id": ".",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "background_color": "#050d1d",
-  "theme_color": "#050d1d",
+  "background_color": "#FFF8EC",
+  "theme_color": "#0B4F4A",
   "icons": [
     {
       "src": "icon-192.png",

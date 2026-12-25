@@ -11,7 +11,7 @@ fieldset.q{border:0;padding:0}
 .gab.ok{background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46}
 .gab.err{background:#fff1f2;border:1px solid #fda4af;color:#881337}
 @media (prefers-color-scheme:dark){.gab.ok{background:#022c22;color:#6ee7b7}.gab.err{background:#2a0a12;color:#fda4af}}
-.btn{display:inline-block;background:#4338ca;color:#fff;border:0;border-radius:12px;padding:14px 22px;font-size:1rem;font-weight:800;cursor:pointer;text-decoration:none;min-height:48px}
+.btn{display:inline-block;background:#B93A17;color:#fff;border:0;border-radius:12px;padding:14px 22px;font-size:1rem;font-weight:800;cursor:pointer;text-decoration:none;min-height:48px}
 .btn2{display:inline-block;border:1px solid var(--bd);border-radius:12px;padding:12px 18px;font-weight:700;text-decoration:none;color:var(--fg);min-height:48px}
 .resultado{font-size:1.15rem;font-weight:800}
 img{max-width:100%;height:auto}

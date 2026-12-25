@@ -146,3 +146,6 @@ Depois de publicar, confira: página inicial (catálogo com 100 cursos),
   IndexNow preparado, kit de divulgação).
 - APK Android v1.1: vídeos próprios offline (baixar/listar/apagar/assistir),
   ponte `AulaPEApp` que só aceita MP4 de `aulape.github.io/videos/`.
+
+- `IDENTIDADE.md` — identidade visual do rebrand v7.3 (paleta, logo, regras de texto).
+- `cursos-novos/cursos-clt.js` — fonte legível dos cursos Emprego CLT (v7.3).
