@@ -917,7 +917,7 @@
     var p = document.createElement('p');
     p.id = 'ap-revisao';
     p.style.cssText = 'font-size:11px;opacity:.65;margin:4px 0 0';
-    p.textContent = 'Última revisão em 21/12/2026 • Material de estudo gratuito da AulaPE';
+    p.textContent = 'Última revisão em 25/12/2026 • Material de estudo gratuito da aulape';
     bloco.parentNode.insertBefore(p, bloco);
   }
   new MutationObserver(revisao).observe(document.documentElement, { childList: true, subtree: true });

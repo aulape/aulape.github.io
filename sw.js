@@ -1,11 +1,11 @@
 /* AulaPE - service worker simples e seguro.
    Network-first: sempre busca a versao nova; o cache e so reserva offline.
    Nao toca no progresso salvo (localStorage), que fica fora daqui. */
-const CACHE = "aulape-2026-12-25-v73-rebrand-clt";
+const CACHE = "aulape-2026-12-25-v731-ajuste-texto";
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./aulape-logo.webp", "./aulape-plus.js?v=7.3", "./aulape-aulas.js", "./aulape-extras.js?v=7.3", "./paginas.css", "./aulape-rebrand.css?v=7.3", "./aulape-rebrand.js?v=7.3", "./aulape-logo.svg", "./aulape-icon.svg", "./simulados/", "./sobre/", "./privacidade/", "./termos/", "./contato/"]))
+      .then((cache) => cache.addAll(["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./aulape-logo.webp", "./aulape-plus.js?v=7.3.1", "./aulape-aulas.js", "./aulape-extras.js?v=7.3", "./paginas.css", "./aulape-rebrand.css?v=7.3", "./aulape-rebrand.js?v=7.3.1", "./aulape-logo.svg", "./aulape-icon.svg", "./simulados/", "./sobre/", "./privacidade/", "./termos/", "./contato/"]))
       .then(() => self.skipWaiting())
   );
 });

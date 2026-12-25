@@ -64,7 +64,7 @@
         h.appendChild(marcaHtml());
       }
     });
-    if (/100 cursos/.test(document.title)) {
+    if (/100 cursos/.test(document.title) && !/de 100 cursos/.test(document.title)) {
       document.title = document.title.replace(/100 cursos/g, '100+ cursos');
     }
   }
@@ -84,9 +84,11 @@
     $$('span, p, strong, h2, h3, a, button').forEach(function (n) {
       if (n.children.length || n.closest('[data-rb]')) return;
       var t = n.textContent || '';
-      var novo = t
-        .replace(/100 Cursos Estruturados/g, '100+ cursos gratuitos')
-        .replace(/100 cursos gratuitos/g, '100+ cursos gratuitos')
+      var novo = t.replace(/100 Cursos Estruturados/g, '100+ cursos gratuitos');
+      if (!/de 100 cursos/.test(novo)) {
+        novo = novo.replace(/100 cursos gratuitos/g, '100+ cursos gratuitos');
+      }
+      novo = novo
         .replace(/Ver os 100 cursos/g, 'Ver os cursos')
         .replace(/dos 100 cursos/g, 'dos mais de 100 cursos');
       if (novo !== t) n.textContent = novo;
