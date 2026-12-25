@@ -1,0 +1,22 @@
+name: publicar-v711
+on:
+  push:
+    paths:
+      - "aulape-correcao-rodape-v711.zip"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar correcao por cima e limpar
+        run: |
+          unzip -o aulape-correcao-rodape-v711.zip
+          rm -f aulape-correcao-rodape-v711.zip .github/workflows/publicar-v711.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "AulaPE v7.1.1: rodape no fim da pagina, banner lembra fechamento, selo v7.1"
+          git push
