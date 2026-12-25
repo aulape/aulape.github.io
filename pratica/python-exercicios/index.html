@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0B4F4A">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Aula prática de Python: exercícios guiados para iniciantes — gratuita e sem cadastro | aulape</title><meta name="description" content="Aula prática gratuita de Python sem cadastro: exercícios guiados com enunciado, dica e solução escondida, ligados ao laboratório de programação da aulape para testar o código no navegador."><link rel="canonical" href="https://aulape.github.io/pratica/python-exercicios/">
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="apple-touch-icon" href="../../icon-192.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AulaPE"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Aula prática de Python: exercícios guiados para iniciantes — gratuita e sem cadastro | aulape"><meta property="og:description" content="Aula prática gratuita de Python sem cadastro: exercícios guiados com enunciado, dica e solução escondida, ligados ao laboratório de programação da aulape para testar o código no navegador.">
+<meta property="og:url" content="https://aulape.github.io/pratica/python-exercicios/"><meta property="og:image" content="https://aulape.github.io/og-image.webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="aulape: mais de 100 cursos gratuitos com quiz e certificado">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://aulape.github.io/og-image.webp">
+<link rel="stylesheet" href="../../cursos/cursos.css"><link rel="stylesheet" href="../../paginas.css"><link rel="stylesheet" href="../../pratica.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Aula prática de Python: exercícios guiados para iniciantes", "description": "Aula prática gratuita de Python sem cadastro: exercícios guiados com enunciado, dica e solução escondida, ligados ao laboratório de programação da aulape para testar o código no navegador.", "url": "https://aulape.github.io/pratica/python-exercicios/", "inLanguage": "pt-BR", "isAccessibleForFree": true, "learningResourceType": "Aula prática com exercícios", "provider": {"@type": "EducationalOrganization", "name": "aulape", "url": "https://aulape.github.io/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "aulape", "item": "https://aulape.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Aulas práticas", "item": "https://aulape.github.io/pratica/"}, {"@type": "ListItem", "position": 3, "name": "Aula prática de Python: exercícios guiados para iniciantes", "item": "https://aulape.github.io/pratica/python-exercicios/"}]}</script></head><body><div class="wrap">
+<header class="top"><a href="../../"><img src="../../aulape-logo.webp" alt="Logo da aulape" width="36" height="36"> aulape</a></header>
+<nav class="bc"><a href="../../">Início</a> › <a href="../">Aulas práticas</a> › Aula prática de Python: exercícios guiados para iniciantes</nav>
+<h1>Aula prática de Python: exercícios guiados para iniciantes</h1>
+<p>Exercícios curtos para sair do zero. Tente resolver antes de abrir a dica — e teste seu código no <a href="../../laboratorios/programar/">laboratório de programação</a>, que roda Python no navegador, sem instalar nada e sem enviar seu código para servidor.</p>
+<h2>Exercício 1 — Primeiro print</h2>
+<p>Mostre na tela a frase <strong>Estou aprendendo Python</strong>.</p>
+<details class="pr-gabarito"><summary>Dica</summary><p>Use a função print com o texto entre aspas.</p></details>
+<details class="pr-gabarito"><summary>Solução comentada</summary>
+<pre class="pr-codigo">print("Estou aprendendo Python")</pre>
+<p>O print mostra o que está entre parênteses. Texto (string) sempre entre aspas.</p></details>
+<h2>Exercício 2 — Variáveis e conta</h2>
+<p>Guarde seu nome numa variável e sua idade em outra. Mostre uma frase com os dois e calcule quantos anos você terá daqui a 10 anos.</p>
+<details class="pr-gabarito"><summary>Dica</summary><p>nome = "Marcelo" guarda texto; idade = 30 guarda número. Para juntar na frase, use f-string: f"...{nome}..."</p></details>
+<details class="pr-gabarito"><summary>Solução comentada</summary>
+<pre class="pr-codigo">nome = "Marcelo"
+idade = 30
+print(f"Meu nome é {nome} e tenho {idade} anos.")
+print(f"Daqui a 10 anos terei {idade + 10} anos.")</pre></details>
+<h2>Exercício 3 — Decisão com if</h2>
+<p>Uma nota de 0 a 10: se for 6 ou mais, mostre "Aprovado"; senão, "Continue estudando".</p>
+<details class="pr-gabarito"><summary>Dica</summary><p>if nota &gt;= 6: ... else: ... — e não esqueça os dois pontos e o recuo (4 espaços).</p></details>
+<details class="pr-gabarito"><summary>Solução comentada</summary>
+<pre class="pr-codigo">nota = 7.5
+if nota &gt;= 6:
+    print("Aprovado")
+else:
+    print("Continue estudando")</pre></details>
+<h2>Exercício 4 — Repetição com for e lista</h2>
+<p>Tenha uma lista de cursos e mostre cada um numerado, um por linha.</p>
+<details class="pr-gabarito"><summary>Dica</summary><p>for i, curso in enumerate(cursos, start=1): mostra posição e item juntos.</p></details>
+<details class="pr-gabarito"><summary>Solução comentada</summary>
+<pre class="pr-codigo">cursos = ["Python", "Excel", "Inglês"]
+for i, curso in enumerate(cursos, start=1):
+    print(i, "-", curso)</pre></details>
+<h2>Desafio final</h2>
+<p>Crie uma função <strong>media(a, b)</strong> que devolve a média de duas notas e use o if para dizer se a média aprova. Teste no laboratório com notas diferentes. <a href="../../laboratorios/programar/">Abrir o laboratório de programação</a></p>
+<section class="card"><h2>Continue de graça</h2>
+<p>Cursos completos com quiz e certificado: <a href="../../cursos/python-iniciantes/">Python para Iniciantes</a> · <a href="../../cursos/logica/">Lógica de Programação</a> · <a href="../../cursos/python-intermediario/">Python Intermediário</a>.</p>
+
+<p><a class="btn" href="../../cursos/python-iniciantes/">Começar o curso de Python para Iniciantes</a></p></section>
+<script defer src="../../pratica.js?v=7.5"></script>
+<footer class="foot">
+<nav aria-label="Páginas da aulape">
+<a href="../../">Início</a><a href="../../cursos/">Cursos</a><a href="../../simulados/">Simulados gratuitos</a><a href="../../pratica/">Aulas práticas</a><a href="../../sobre/">Sobre</a><a href="../../privacidade/">Privacidade</a><a href="../../termos/">Termos de Uso</a><a href="../../contato/">Contato</a>
+</nav>
+<p>aulape — mais de 100 cursos gratuitos com quiz e certificado de conclusão. Feito em Pernambuco para todo o Brasil. Redes sociais: @aulapeoficial.</p>
+</footer>
+</div></body></html>

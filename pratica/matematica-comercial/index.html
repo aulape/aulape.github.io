@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0B4F4A">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Aula prática de matemática comercial: desconto, juros, troco e margem — gratuita e sem cadastro | aulape</title><meta name="description" content="Aula prática gratuita de matemática comercial sem cadastro: calculadoras interativas de desconto, juros simples, troco de caixa e margem de preço, com a fórmula mostrada em cada conta."><link rel="canonical" href="https://aulape.github.io/pratica/matematica-comercial/">
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="apple-touch-icon" href="../../icon-192.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AulaPE"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Aula prática de matemática comercial: desconto, juros, troco e margem — gratuita e sem cadastro | aulape"><meta property="og:description" content="Aula prática gratuita de matemática comercial sem cadastro: calculadoras interativas de desconto, juros simples, troco de caixa e margem de preço, com a fórmula mostrada em cada conta.">
+<meta property="og:url" content="https://aulape.github.io/pratica/matematica-comercial/"><meta property="og:image" content="https://aulape.github.io/og-image.webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="aulape: mais de 100 cursos gratuitos com quiz e certificado">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://aulape.github.io/og-image.webp">
+<link rel="stylesheet" href="../../cursos/cursos.css"><link rel="stylesheet" href="../../paginas.css"><link rel="stylesheet" href="../../pratica.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Aula prática de matemática comercial: desconto, juros, troco e margem", "description": "Aula prática gratuita de matemática comercial sem cadastro: calculadoras interativas de desconto, juros simples, troco de caixa e margem de preço, com a fórmula mostrada em cada conta.", "url": "https://aulape.github.io/pratica/matematica-comercial/", "inLanguage": "pt-BR", "isAccessibleForFree": true, "learningResourceType": "Aula prática com exercícios", "provider": {"@type": "EducationalOrganization", "name": "aulape", "url": "https://aulape.github.io/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "aulape", "item": "https://aulape.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Aulas práticas", "item": "https://aulape.github.io/pratica/"}, {"@type": "ListItem", "position": 3, "name": "Aula prática de matemática comercial: desconto, juros, troco e margem", "item": "https://aulape.github.io/pratica/matematica-comercial/"}]}</script></head><body><div class="wrap">
+<header class="top"><a href="../../"><img src="../../aulape-logo.webp" alt="Logo da aulape" width="36" height="36"> aulape</a></header>
+<nav class="bc"><a href="../../">Início</a> › <a href="../">Aulas práticas</a> › Aula prática de matemática comercial: desconto, juros, troco e margem</nav>
+<h1>Aula prática de matemática comercial: desconto, juros, troco e margem</h1>
+<p>Quatro contas que aparecem todo dia no comércio e no escritório. Digite os valores, calcule e veja a fórmula — nada é enviado para servidor, tudo acontece no seu aparelho.</p>
+<h2>1. Desconto</h2>
+<div class="pr-form pr-grid">
+<label>Preço (R$) <input id="d-preco" inputmode="decimal" placeholder="Ex.: 200"></label>
+<label>Desconto (%) <input id="d-pct" inputmode="decimal" placeholder="Ex.: 15"></label>
+</div>
+<p><button type="button" class="btn" id="calc-desconto">Calcular desconto</button></p>
+<div class="pr-resultado" id="res-desconto" aria-live="polite"></div>
+<h2>2. Juros simples</h2>
+<div class="pr-form pr-grid">
+<label>Valor inicial (R$) <input id="j-capital" inputmode="decimal" placeholder="Ex.: 1000"></label>
+<label>Taxa ao mês (%) <input id="j-taxa" inputmode="decimal" placeholder="Ex.: 2"></label>
+<label>Meses <input id="j-meses" inputmode="numeric" placeholder="Ex.: 6"></label>
+</div>
+<p><button type="button" class="btn" id="calc-juros">Calcular juros</button></p>
+<div class="pr-resultado" id="res-juros" aria-live="polite"></div>
+<h2>3. Troco de caixa</h2>
+<div class="pr-form pr-grid">
+<label>Total da compra (R$) <input id="t-compra" inputmode="decimal" placeholder="Ex.: 37,50"></label>
+<label>Valor recebido (R$) <input id="t-pago" inputmode="decimal" placeholder="Ex.: 50"></label>
+</div>
+<p><button type="button" class="btn" id="calc-troco">Calcular troco</button></p>
+<div class="pr-resultado" id="res-troco" aria-live="polite"></div>
+<h2>4. Margem e preço de venda</h2>
+<div class="pr-form pr-grid">
+<label>Custo do produto (R$) <input id="m-custo" inputmode="decimal" placeholder="Ex.: 40"></label>
+<label>Margem desejada (%) <input id="m-margem" inputmode="decimal" placeholder="Ex.: 30"></label>
+</div>
+<p><button type="button" class="btn" id="calc-margem">Calcular preço</button></p>
+<div class="pr-resultado" id="res-margem" aria-live="polite"></div>
+<details class="pr-gabarito"><summary>Conferir com exemplos resolvidos</summary>
+<p>Desconto: R$ 200 com 15% → desconto de R$ 30, preço final R$ 170. Juros: R$ 1.000 a 2% ao mês por 6 meses → juros de R$ 120, total R$ 1.120. Troco: compra de R$ 37,50 paga com R$ 50 → troco de R$ 12,50. Margem: custo R$ 40 com margem de 30% → preço de R$ 57,14 (margem é sobre o preço de venda, não sobre o custo — por isso não é só somar 30%).</p></details>
+<h2>Desafio final</h2>
+<p>Sem calculadora do celular: um produto de R$ 80 está com 25% de desconto e o cliente pagou com R$ 100. Qual é o troco? Faça de cabeça e confira nas calculadoras acima. (Resposta: preço final R$ 60, troco R$ 40.)</p>
+<section class="card"><h2>Continue de graça</h2>
+<p>Cursos completos com quiz e certificado: <a href="../../cursos/matematica-comercial/">Matemática Comercial</a> · <a href="../../cursos/auxiliar-financeiro/">Auxiliar Financeiro</a> · <a href="../../cursos/operador-caixa/">Operador de Caixa</a>.</p>
+<p>Depois, teste o que aprendeu no <a href="../../simulados/matematica-raciocinio-logico/">simulado relacionado</a> (grátis, sem cadastro, gabarito comentado).</p>
+<p><a class="btn" href="../../cursos/matematica-comercial/">Começar o curso de Matemática Comercial</a></p></section>
+<script defer src="../../pratica.js?v=7.5"></script>
+<footer class="foot">
+<nav aria-label="Páginas da aulape">
+<a href="../../">Início</a><a href="../../cursos/">Cursos</a><a href="../../simulados/">Simulados gratuitos</a><a href="../../pratica/">Aulas práticas</a><a href="../../sobre/">Sobre</a><a href="../../privacidade/">Privacidade</a><a href="../../termos/">Termos de Uso</a><a href="../../contato/">Contato</a>
+</nav>
+<p>aulape — mais de 100 cursos gratuitos com quiz e certificado de conclusão. Feito em Pernambuco para todo o Brasil. Redes sociais: @aulapeoficial.</p>
+</footer>
+</div></body></html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0B4F4A">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Aula prática de logística: conferência, curva ABC e checklist de expedição — gratuita e sem cadastro | aulape</title><meta name="description" content="Aula prática gratuita de logística e estoque sem cadastro: conferência de mercadoria com divergência, inventário cíclico, curva ABC calculada passo a passo e checklist de expedição imprimível."><link rel="canonical" href="https://aulape.github.io/pratica/logistica-estoque/">
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="apple-touch-icon" href="../../icon-192.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AulaPE"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Aula prática de logística: conferência, curva ABC e checklist de expedição — gratuita e sem cadastro | aulape"><meta property="og:description" content="Aula prática gratuita de logística e estoque sem cadastro: conferência de mercadoria com divergência, inventário cíclico, curva ABC calculada passo a passo e checklist de expedição imprimível.">
+<meta property="og:url" content="https://aulape.github.io/pratica/logistica-estoque/"><meta property="og:image" content="https://aulape.github.io/og-image.webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="aulape: mais de 100 cursos gratuitos com quiz e certificado">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://aulape.github.io/og-image.webp">
+<link rel="stylesheet" href="../../cursos/cursos.css"><link rel="stylesheet" href="../../paginas.css"><link rel="stylesheet" href="../../pratica.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Aula prática de logística: conferência, curva ABC e checklist de expedição", "description": "Aula prática gratuita de logística e estoque sem cadastro: conferência de mercadoria com divergência, inventário cíclico, curva ABC calculada passo a passo e checklist de expedição imprimível.", "url": "https://aulape.github.io/pratica/logistica-estoque/", "inLanguage": "pt-BR", "isAccessibleForFree": true, "learningResourceType": "Aula prática com exercícios", "provider": {"@type": "EducationalOrganization", "name": "aulape", "url": "https://aulape.github.io/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "aulape", "item": "https://aulape.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Aulas práticas", "item": "https://aulape.github.io/pratica/"}, {"@type": "ListItem", "position": 3, "name": "Aula prática de logística: conferência, curva ABC e checklist de expedição", "item": "https://aulape.github.io/pratica/logistica-estoque/"}]}</script></head><body><div class="wrap">
+<header class="top"><a href="../../"><img src="../../aulape-logo.webp" alt="Logo da aulape" width="36" height="36"> aulape</a></header>
+<nav class="bc"><a href="../../">Início</a> › <a href="../">Aulas práticas</a> › Aula prática de logística: conferência, curva ABC e checklist de expedição</nav>
+<h1>Aula prática de logística: conferência, curva ABC e checklist de expedição</h1>
+<p>Três rotinas de quem trabalha com estoque, para treinar antes da entrevista ou do primeiro dia.</p>
+<h2>Prática 1 — Conferência de mercadoria</h2>
+<p>Chegou uma entrega. A nota diz uma quantidade, você contou outra. Preencha e veja as divergências:</p>
+<div class="pr-form">
+<div data-conf="Caixas de leite"><div class="pr-grid">
+<label>Caixas de leite — esperado <input id="conf-esp-0" inputmode="numeric" value="50"></label>
+<label>contado <input id="conf-con-0" inputmode="numeric" value="48"></label></div></div>
+<div data-conf="Pacotes de café"><div class="pr-grid">
+<label>Pacotes de café — esperado <input id="conf-esp-1" inputmode="numeric" value="30"></label>
+<label>contado <input id="conf-con-1" inputmode="numeric" value="30"></label></div></div>
+<div data-conf="Garrafas de óleo"><div class="pr-grid">
+<label>Garrafas de óleo — esperado <input id="conf-esp-2" inputmode="numeric" value="24"></label>
+<label>contado <input id="conf-con-2" inputmode="numeric" value="26"></label></div></div>
+</div>
+<p><button type="button" class="btn" id="calc-conferencia">Conferir entrega</button></p>
+<div class="pr-resultado" id="res-conferencia" aria-live="polite"></div>
+<details class="pr-gabarito"><summary>Ver gabarito comentado</summary>
+<p>Leite: faltam 2 caixas. Café: confere. Óleo: sobram 2 garrafas. Na prática: não dê entrada ainda — reconta com outra pessoa, registre a divergência na nota/ocorrência e avise o responsável. Sobra também é erro: pode ser produto de outro cliente ou nota trocada.</p></details>
+<div class="card"><strong>Documento de conferência de recebimento (exemplo)</strong>
+<div class="pr-rolagem"><table class="pr-tab"><thead><tr><th>Item</th><th>Nota</th><th>Contado</th><th>Diferença</th><th>Ocorrência</th></tr></thead><tbody>
+<tr><td>Caixas de leite</td><td>50</td><td>48</td><td>−2</td><td>Falta — registrar e avisar</td></tr>
+<tr><td>Pacotes de café</td><td>30</td><td>30</td><td>0</td><td>Confere</td></tr>
+<tr><td>Garrafas de óleo</td><td>24</td><td>26</td><td>+2</td><td>Sobra — registrar e avisar</td></tr>
+</tbody></table></div>
+<p>Conferente: ______ &nbsp; Data: ____/____/____ &nbsp; Assinatura: ____________</p></div>
+<h2>Prática 2 — Curva ABC simples</h2>
+<p>A curva ABC mostra quais itens concentram o valor do estoque: poucos itens (A) valem a maior parte do dinheiro e merecem controle rígido. Edite os itens e calcule:</p>
+<div class="pr-form">
+<div class="pr-grid"><label>Item 1 <input id="abc-nome-0" value="Arroz 5kg"></label><label>Qtd. <input id="abc-qtd-0" inputmode="numeric" value="100"></label><label>Preço (R$) <input id="abc-preco-0" inputmode="decimal" value="25"></label></div>
+<div class="pr-grid"><label>Item 2 <input id="abc-nome-1" value="Feijão 1kg"></label><label>Qtd. <input id="abc-qtd-1" inputmode="numeric" value="80"></label><label>Preço (R$) <input id="abc-preco-1" inputmode="decimal" value="8"></label></div>
+<div class="pr-grid"><label>Item 3 <input id="abc-nome-2" value="Óleo de soja"></label><label>Qtd. <input id="abc-qtd-2" inputmode="numeric" value="60"></label><label>Preço (R$) <input id="abc-preco-2" inputmode="decimal" value="7"></label></div>
+<div class="pr-grid"><label>Item 4 <input id="abc-nome-3" value="Açúcar 1kg"></label><label>Qtd. <input id="abc-qtd-3" inputmode="numeric" value="50"></label><label>Preço (R$) <input id="abc-preco-3" inputmode="decimal" value="5"></label></div>
+<div class="pr-grid"><label>Item 5 <input id="abc-nome-4" value="Sal 1kg"></label><label>Qtd. <input id="abc-qtd-4" inputmode="numeric" value="40"></label><label>Preço (R$) <input id="abc-preco-4" inputmode="decimal" value="2"></label></div>
+</div>
+<p><button type="button" class="btn" id="calc-abc">Calcular curva ABC</button></p>
+<div class="pr-resultado" id="res-abc" aria-live="polite"></div>
+<h2>Prática 3 — Inventário cíclico e checklist de expedição</h2>
+<p>Inventário cíclico é contar um pedaço do estoque por dia (começando pelos itens A) em vez de parar tudo uma vez por ano. Use este checklist na expedição — dá para imprimir ou salvar em PDF pelo navegador:</p>
+<div class="pr-check">
+<label><input type="checkbox"> Pedido separado e conferido item a item</label>
+<label><input type="checkbox"> Quantidades batem com o romaneio/nota</label>
+<label><input type="checkbox"> Embalagem íntegra, sem avaria ou vazamento</label>
+<label><input type="checkbox"> Etiqueta com destinatário e endereço legíveis</label>
+<label><input type="checkbox"> Volumes contados e pesados (se aplicável)</label>
+<label><input type="checkbox"> Assinatura de quem retirou/entregou registrada</label>
+</div>
+<p><button type="button" class="btn2" id="imprimir-checklist">Imprimir / salvar checklist em PDF</button></p>
+<h2>Desafio final</h2>
+<p>Na conferência, mude os valores para simular uma entrega perfeita e outra com falta em todos os itens. Depois explique, com suas palavras, por que sobra de mercadoria também precisa ser registrada.</p>
+<section class="card"><h2>Continue de graça</h2>
+<p>Cursos completos com quiz e certificado: <a href="../../cursos/auxiliar-logistica/">Auxiliar de Logística</a> · <a href="../../cursos/estoquista-controle-estoque/">Estoquista e Controle de Estoque</a> · <a href="../../cursos/conferente-expedicao/">Conferente e Expedição</a>.</p>
+<p>Depois, teste o que aprendeu no <a href="../../simulados/logistica-estoque/">simulado relacionado</a> (grátis, sem cadastro, gabarito comentado).</p>
+<p><a class="btn" href="../../cursos/auxiliar-logistica/">Começar o curso de Auxiliar de Logística</a></p></section>
+<script defer src="../../pratica.js?v=7.5"></script>
+<footer class="foot">
+<nav aria-label="Páginas da aulape">
+<a href="../../">Início</a><a href="../../cursos/">Cursos</a><a href="../../simulados/">Simulados gratuitos</a><a href="../../pratica/">Aulas práticas</a><a href="../../sobre/">Sobre</a><a href="../../privacidade/">Privacidade</a><a href="../../termos/">Termos de Uso</a><a href="../../contato/">Contato</a>
+</nav>
+<p>aulape — mais de 100 cursos gratuitos com quiz e certificado de conclusão. Feito em Pernambuco para todo o Brasil. Redes sociais: @aulapeoficial.</p>
+</footer>
+</div></body></html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0B4F4A">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Aula prática de Excel: planilhas de gastos e estoque — gratuita e sem cadastro | aulape</title><meta name="description" content="Aula prática gratuita de Excel sem cadastro: monte planilha de controle de gastos e de estoque com SOMA, MÉDIA, SE e PROCV/XLOOKUP explicados passo a passo, com modelo CSV para baixar."><link rel="canonical" href="https://aulape.github.io/pratica/excel-planilhas/">
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="apple-touch-icon" href="../../icon-192.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AulaPE"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Aula prática de Excel: planilhas de gastos e estoque — gratuita e sem cadastro | aulape"><meta property="og:description" content="Aula prática gratuita de Excel sem cadastro: monte planilha de controle de gastos e de estoque com SOMA, MÉDIA, SE e PROCV/XLOOKUP explicados passo a passo, com modelo CSV para baixar.">
+<meta property="og:url" content="https://aulape.github.io/pratica/excel-planilhas/"><meta property="og:image" content="https://aulape.github.io/og-image.webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="aulape: mais de 100 cursos gratuitos com quiz e certificado">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://aulape.github.io/og-image.webp">
+<link rel="stylesheet" href="../../cursos/cursos.css"><link rel="stylesheet" href="../../paginas.css"><link rel="stylesheet" href="../../pratica.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Aula prática de Excel: planilhas de gastos e estoque", "description": "Aula prática gratuita de Excel sem cadastro: monte planilha de controle de gastos e de estoque com SOMA, MÉDIA, SE e PROCV/XLOOKUP explicados passo a passo, com modelo CSV para baixar.", "url": "https://aulape.github.io/pratica/excel-planilhas/", "inLanguage": "pt-BR", "isAccessibleForFree": true, "learningResourceType": "Aula prática com exercícios", "provider": {"@type": "EducationalOrganization", "name": "aulape", "url": "https://aulape.github.io/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "aulape", "item": "https://aulape.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Aulas práticas", "item": "https://aulape.github.io/pratica/"}, {"@type": "ListItem", "position": 3, "name": "Aula prática de Excel: planilhas de gastos e estoque", "item": "https://aulape.github.io/pratica/excel-planilhas/"}]}</script></head><body><div class="wrap">
+<header class="top"><a href="../../"><img src="../../aulape-logo.webp" alt="Logo da aulape" width="36" height="36"> aulape</a></header>
+<nav class="bc"><a href="../../">Início</a> › <a href="../">Aulas práticas</a> › Aula prática de Excel: planilhas de gastos e estoque</nav>
+<h1>Aula prática de Excel: planilhas de gastos e estoque</h1>
+<p>Aprenda fazendo: duas planilhas que aparecem em entrevista e no trabalho de verdade. Baixe o modelo, abra no Excel ou no Planilhas Google e siga os passos. Sem cadastro e sem custo.</p>
+<h2>Prática 1 — Controle de gastos</h2>
+<ol>
+<li>Baixe o modelo e abra no Excel/Planilhas. As colunas são Data, Categoria, Descrição e Valor.</li>
+<li>Na célula do total, a fórmula <strong>=SOMA(D2:D4)</strong> soma todos os valores da coluna D. Adicione suas linhas e ajuste o intervalo (ex.: D2:D20).</li>
+<li><strong>=MÉDIA(D2:D4)</strong> mostra o gasto médio por lançamento; <strong>=MÁXIMO(D2:D4)</strong> encontra o maior gasto.</li>
+<li>Formate a coluna Valor como moeda (Ctrl+Shift+4 no Excel) para ler R$ com facilidade.</li>
+</ol>
+<div class="pr-rolagem"><table class="pr-tab pr-planilha"><thead><tr><th></th><th>A · Data</th><th>B · Categoria</th><th>C · Descrição</th><th>D · Valor (R$)</th></tr></thead><tbody>
+<tr><th>2</th><td>01/01/2027</td><td>Moradia</td><td>Aluguel</td><td>800,00</td></tr>
+<tr><th>3</th><td>02/01/2027</td><td>Transporte</td><td>Ônibus</td><td>50,00</td></tr>
+<tr><th>4</th><td>03/01/2027</td><td>Mercado</td><td>Compras do mês</td><td>350,00</td></tr>
+<tr><th>5</th><td colspan="3"><strong>TOTAL =SOMA(D2:D4)</strong></td><td><strong>1.200,00</strong></td></tr>
+</tbody></table></div>
+<p>É assim que o modelo aparece na planilha: cada linha é um gasto e a fórmula soma a coluna D.</p>
+<p><button type="button" class="btn" id="baixar-gastos">Baixar modelo de gastos (CSV)</button></p>
+<details class="pr-gabarito"><summary>Ver gabarito comentado</summary>
+<p>Se os valores forem 800, 50 e 350, o total é R$ 1.200, a média é R$ 400 e o maior gasto é R$ 800. Se o seu total der diferente, confira se o intervalo da fórmula cobre todas as linhas com valor — esse é o erro mais comum.</p></details>
+<h2>Prática 2 — Controle de estoque com alerta</h2>
+<ol>
+<li>Baixe o modelo de estoque: Código, Produto, Estoque atual, Estoque mínimo e Situação.</li>
+<li>A situação usa <strong>=SE(C2&gt;=D2;"OK";"REPOR")</strong>: se o estoque atual é maior ou igual ao mínimo, mostra OK; senão, avisa REPOR. É a função SE decidindo por você.</li>
+<li>Para buscar o estoque de um produto pelo código, use <strong>=PROCV(código; tabela; coluna; FALSO)</strong>. No Excel novo, o <strong>XLOOKUP</strong> (PROCX) faz o mesmo de forma mais simples: =PROCX(código; coluna dos códigos; coluna do estoque).</li>
+</ol>
+<p><button type="button" class="btn" id="baixar-estoque">Baixar modelo de estoque (CSV)</button></p>
+<details class="pr-gabarito"><summary>Ver gabarito comentado</summary>
+<p>Arroz: 40 ≥ 20 → OK. Feijão: 12 &lt; 20 → REPOR. Óleo: 60 ≥ 24 → OK. Total de itens: 40 + 12 + 60 = 112. Se aparecer #N/D no PROCV, o código procurado não existe na tabela ou está digitado diferente (espaço a mais conta).</p></details>
+<h2>Desafio final</h2>
+<p>Monte o controle de gastos de um mês seu (ou inventado) com pelo menos 10 lançamentos, total, média e maior gasto. Depois, no modelo de estoque, adicione 5 produtos e faça o alerta REPOR funcionar para pelo menos um deles.</p>
+<section class="card"><h2>Continue de graça</h2>
+<p>Cursos completos com quiz e certificado: <a href="../../cursos/excel-basico/">Excel Básico</a> · <a href="../../cursos/informatica-para-trabalho/">Informática para o Trabalho</a> · <a href="../../cursos/estoquista-controle-estoque/">Estoquista e Controle de Estoque</a>.</p>
+<p>Depois, teste o que aprendeu no <a href="../../simulados/excel-informatica-trabalho/">simulado relacionado</a> (grátis, sem cadastro, gabarito comentado).</p>
+<p><a class="btn" href="../../cursos/excel-basico/">Começar o curso de Excel Básico</a></p></section>
+<script defer src="../../pratica.js?v=7.5"></script>
+<footer class="foot">
+<nav aria-label="Páginas da aulape">
+<a href="../../">Início</a><a href="../../cursos/">Cursos</a><a href="../../simulados/">Simulados gratuitos</a><a href="../../pratica/">Aulas práticas</a><a href="../../sobre/">Sobre</a><a href="../../privacidade/">Privacidade</a><a href="../../termos/">Termos de Uso</a><a href="../../contato/">Contato</a>
+</nav>
+<p>aulape — mais de 100 cursos gratuitos com quiz e certificado de conclusão. Feito em Pernambuco para todo o Brasil. Redes sociais: @aulapeoficial.</p>
+</footer>
+</div></body></html>

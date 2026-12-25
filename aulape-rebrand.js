@@ -186,12 +186,14 @@
     caixa.appendChild(el('p', 'rb-rotulo', 'Simulado'));
     caixa.appendChild(el('h2', null, 'Treine com simulados gratuitos'));
     caixa.appendChild(el('p', 'rb-sub',
-      'São 3 simulados gratuitos — PMPE e concursos de Pernambuco, Português para concursos ' +
-      'e ENEM (redação e matemática) — com 10 questões cada, gabarito comentado e sem precisar de cadastro.'));
+      'São 14 simulados gratuitos — concursos e PMPE, ENEM, emprego CLT e tecnologia — ' +
+      'com gabarito comentado, cronômetro opcional e sem precisar de cadastro. ' +
+      'E para aprender fazendo: 9 aulas práticas e 3 laboratórios interativos, ' +
+      'para programar no navegador, montar um computador e simular formatação Windows e Linux.'));
     var botoes = el('div', 'rb-botoes');
     [['Fazer simulado grátis', './simulados/'],
-     ['Simulado PMPE', './simulados/pmpe-pernambuco/'],
-     ['Simulado ENEM', './simulados/enem-redacao-matematica/']].forEach(function (b, i) {
+     ['Aulas práticas', './pratica/'],
+     ['Laboratórios: programar, montar e formatar PC', './laboratorios/']].forEach(function (b, i) {
       var a = el('a', i === 0 ? 'rb-btn' : 'rb-btn2', b[0]);
       a.href = b[1];
       botoes.appendChild(a);
@@ -245,8 +247,9 @@
       'Não. O site funciona no celular e há app Android gratuito. Alguns cursos de ' +
       'informática ficam mais confortáveis num computador, mas dá para começar pelo celular.'],
      ['Como funcionam os simulados?',
-      'São 3 simulados gratuitos com 10 questões cada e gabarito comentado, sem cadastro: ' +
-      'PMPE e concursos de Pernambuco, Português para concursos e ENEM.']
+      'São 14 simulados gratuitos com gabarito comentado e sem cadastro: concursos e PMPE, ' +
+      'ENEM, emprego CLT (logística, caixa, departamento pessoal) e tecnologia. ' +
+      'Também há 9 aulas práticas e laboratórios para programar e montar PC.']
     ].forEach(function (f) {
       var d = el('details');
       d.appendChild(el('summary', null, f[0]));

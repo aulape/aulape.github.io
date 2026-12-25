@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0B4F4A">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; connect-src 'self' https://cdn.jsdelivr.net; worker-src blob:; frame-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Laboratório de programação: programe no navegador — gratuito e sem cadastro | aulape</title><meta name="description" content="Laboratório gratuito para programar no navegador, sem cadastro e sem instalar nada: editor de HTML, CSS e JavaScript com prévia ao vivo e Python de verdade rodando no seu aparelho."><link rel="canonical" href="https://aulape.github.io/laboratorios/programar/">
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="apple-touch-icon" href="../../icon-192.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AulaPE"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Laboratório de programação: programe no navegador — gratuito e sem cadastro | aulape"><meta property="og:description" content="Laboratório gratuito para programar no navegador, sem cadastro e sem instalar nada: editor de HTML, CSS e JavaScript com prévia ao vivo e Python de verdade rodando no seu aparelho.">
+<meta property="og:url" content="https://aulape.github.io/laboratorios/programar/"><meta property="og:image" content="https://aulape.github.io/og-image.webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="aulape: mais de 100 cursos gratuitos com quiz e certificado">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://aulape.github.io/og-image.webp">
+<link rel="stylesheet" href="../../cursos/cursos.css"><link rel="stylesheet" href="../../paginas.css"><link rel="stylesheet" href="../../pratica.css"><link rel="stylesheet" href="../../laboratorios.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Laboratório de programação: programe no navegador", "description": "Laboratório gratuito para programar no navegador, sem cadastro e sem instalar nada: editor de HTML, CSS e JavaScript com prévia ao vivo e Python de verdade rodando no seu aparelho.", "url": "https://aulape.github.io/laboratorios/programar/", "inLanguage": "pt-BR", "isAccessibleForFree": true, "learningResourceType": "Laboratório interativo", "provider": {"@type": "EducationalOrganization", "name": "aulape", "url": "https://aulape.github.io/"}}</script></head><body><div class="wrap">
+<header class="top"><a href="../../"><img src="../../aulape-logo.webp" alt="Logo da aulape" width="36" height="36"> aulape</a></header>
+<nav class="bc"><a href="../../">Início</a> › <a href="../">Laboratórios</a> › Programar</nav>
+<h1>Laboratório de programação</h1>
+<p>Escreva código e veja o resultado na hora, sem instalar nada e sem cadastro. Seu código <strong>não é enviado para servidor nenhum</strong>: roda no seu aparelho, e o rascunho fica salvo só aqui (dá para apagar quando quiser).</p>
+<div class="lab-abas" role="tablist" aria-label="Linguagem">
+<button type="button" class="lab-aba" data-aba="web" aria-selected="true">HTML + CSS + JavaScript</button>
+<button type="button" class="lab-aba" data-aba="python" aria-selected="false">Python</button>
+</div>
+
+<section data-painel="web">
+<h2>Exemplos prontos (toque para carregar)</h2>
+<div class="lab-exemplos">
+<button type="button" class="btn2" data-exemplo="primeira-pagina">Primeira página</button>
+<button type="button" class="btn2" data-exemplo="botao">Botão que muda o texto</button>
+<button type="button" class="btn2" data-exemplo="calculadora">Calculadora simples</button>
+<button type="button" class="btn2" data-exemplo="tarefas">Lista de tarefas</button>
+<button type="button" class="btn2" data-exemplo="pagina-pessoal">Página pessoal</button>
+</div>
+<label for="ed-html"><strong>HTML</strong> — o conteúdo da página</label>
+<textarea class="lab-editor" id="ed-html" spellcheck="false" rows="7"></textarea>
+<label for="ed-css"><strong>CSS</strong> — as cores e o visual</label>
+<textarea class="lab-editor" id="ed-css" spellcheck="false" rows="5"></textarea>
+<label for="ed-js"><strong>JavaScript</strong> — o comportamento</label>
+<textarea class="lab-editor" id="ed-js" spellcheck="false" rows="7"></textarea>
+<div class="lab-botoes">
+<button type="button" class="btn" id="executar-web">▶ Executar e ver a prévia</button>
+<button type="button" class="btn2" id="limpar-web">Limpar editores</button>
+<button type="button" class="btn2" id="apagar-rascunho">Apagar rascunho deste aparelho</button>
+</div>
+<h2>Prévia ao vivo</h2>
+<div class="lab-botoes" role="group" aria-label="Tamanho da prévia">
+<button type="button" class="btn2" data-previa-tamanho="celular">📱 Tamanho celular</button>
+<button type="button" class="btn2" data-previa-tamanho="desktop">🖥️ Tamanho desktop</button>
+</div>
+<iframe class="lab-previa" id="previa" title="Prévia do seu código" sandbox="allow-scripts"></iframe>
+<h3>Console da prévia</h3>
+<div class="lab-console" id="console-web" aria-live="polite"></div>
+<p><button type="button" class="btn2" id="limpar-console-web">Limpar console</button></p>
+<p>A prévia roda isolada: seu código não tem acesso à sua conta nem aos seus dados da aulape.</p>
+<h2>Desafio guiado</h2>
+<p>Carregue o exemplo do botão e faça o título mudar de cor a cada clique, além de contar. Dica: no JavaScript, <code>document.getElementById("titulo").style.color = "red"</code> muda a cor.</p>
+<details class="pr-gabarito"><summary>Ver uma solução</summary>
+<pre class="pr-codigo">var cliques = 0;
+var cores = ["#E4572E", "#0B4F4A", "#E9B44C", "#B93A17"];
+document.getElementById("botao").addEventListener("click", function () {
+  cliques = cliques + 1;
+  var titulo = document.getElementById("titulo");
+  titulo.textContent = "Você clicou " + cliques + " vez(es)!";
+  titulo.style.color = cores[cliques % cores.length];
+});</pre></details>
+</section>
+
+<section data-painel="python" hidden>
+<h2>Python de verdade, no navegador</h2>
+<p id="status-python" aria-live="polite">O Python carrega quando você abre esta aba. Na primeira vez demora um pouco; depois fica rápido.</p>
+<div class="lab-exemplos">
+<button type="button" class="btn2" data-exemplo-python="ola">Olá, mundo</button>
+<button type="button" class="btn2" data-exemplo-python="variaveis">Variáveis</button>
+<button type="button" class="btn2" data-exemplo-python="decisao">Decisão (if)</button>
+<button type="button" class="btn2" data-exemplo-python="repeticao">Repetição (for)</button>
+<button type="button" class="btn2" data-exemplo-python="funcao">Função</button>
+<button type="button" class="btn2" data-exemplo-python="gastos">Controle de gastos</button>
+</div>
+<label for="ed-python"><strong>Seu código Python</strong></label>
+<textarea class="lab-editor" id="ed-python" spellcheck="false" rows="9"></textarea>
+<div class="lab-botoes">
+<button type="button" class="btn" id="executar-python">▶ Executar Python</button>
+<button type="button" class="btn2" id="conferir-desafio-python">✓ Conferir desafio da média</button>
+<button type="button" class="btn2" id="limpar-saida-python">Limpar saída</button>
+</div>
+<h2>Saída</h2>
+<div class="lab-console" id="saida-python" aria-live="polite"></div>
+<h2>Desafio guiado</h2>
+<p>Crie uma função <code>media(a, b)</code> que devolve a média de duas notas. Depois mostre "Aprovado" se a média for 6 ou mais, senão "Continue estudando". É o mesmo desafio da <a href="../../pratica/python-exercicios/">aula prática de Python</a>.</p>
+<details class="pr-gabarito"><summary>Dica</summary><p>def media(a, b): return (a + b) / 2 — e depois um if com a média calculada.</p></details>
+<details class="pr-gabarito"><summary>Ver solução</summary>
+<pre class="pr-codigo">def media(a, b):
+    return (a + b) / 2
+
+m = media(8, 6)
+print("Média:", m)
+if m >= 6:
+    print("Aprovado")
+else:
+    print("Continue estudando")</pre></details>
+</section>
+
+<section class="card"><h2>Continue de graça</h2>
+<p>Cursos completos com quiz e certificado: <a href="../../cursos/python-iniciantes/">Python para Iniciantes</a> · <a href="../../cursos/html-css/">HTML &amp; CSS na Prática</a> · <a href="../../cursos/javascript/">JavaScript Essencial</a> · <a href="../../cursos/logica/">Lógica de Programação</a>.</p>
+<p><a class="btn" href="../../cursos/python-iniciantes/">Começar Python do zero</a></p></section>
+<script defer src="../../lab-programar.js?v=7.5"></script>
+<footer class="foot">
+<nav aria-label="Páginas da aulape">
+<a href="../../">Início</a><a href="../../cursos/">Cursos</a><a href="../../simulados/">Simulados gratuitos</a><a href="../../pratica/">Aulas práticas</a><a href="../../sobre/">Sobre</a><a href="../../privacidade/">Privacidade</a><a href="../../termos/">Termos de Uso</a><a href="../../contato/">Contato</a>
+</nav>
+<p>aulape — mais de 100 cursos gratuitos com quiz e certificado de conclusão. Feito em Pernambuco para todo o Brasil. Redes sociais: @aulapeoficial.</p>
+</footer>
+</div></body></html>

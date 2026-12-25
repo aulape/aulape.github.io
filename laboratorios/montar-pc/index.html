@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0B4F4A">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Laboratório: montar e desmontar um computador — gratuito e sem cadastro | aulape</title><meta name="description" content="Simulador gratuito de montar computador, sem cadastro: monte e desmonte um PC peça por peça no celular ou no computador, aprendendo a função de placa-mãe, processador, RAM, SSD, placa de vídeo e fonte."><link rel="canonical" href="https://aulape.github.io/laboratorios/montar-pc/">
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="apple-touch-icon" href="../../icon-192.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AulaPE"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Laboratório: montar e desmontar um computador — gratuito e sem cadastro | aulape"><meta property="og:description" content="Simulador gratuito de montar computador, sem cadastro: monte e desmonte um PC peça por peça no celular ou no computador, aprendendo a função de placa-mãe, processador, RAM, SSD, placa de vídeo e fonte.">
+<meta property="og:url" content="https://aulape.github.io/laboratorios/montar-pc/"><meta property="og:image" content="https://aulape.github.io/og-image.webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="aulape: mais de 100 cursos gratuitos com quiz e certificado">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://aulape.github.io/og-image.webp">
+<link rel="stylesheet" href="../../cursos/cursos.css"><link rel="stylesheet" href="../../paginas.css"><link rel="stylesheet" href="../../pratica.css"><link rel="stylesheet" href="../../laboratorios.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Laboratório: montar e desmontar um computador", "description": "Simulador gratuito de montar computador, sem cadastro: monte e desmonte um PC peça por peça no celular ou no computador, aprendendo a função de placa-mãe, processador, RAM, SSD, placa de vídeo e fonte.", "url": "https://aulape.github.io/laboratorios/montar-pc/", "inLanguage": "pt-BR", "isAccessibleForFree": true, "learningResourceType": "Laboratório interativo", "provider": {"@type": "EducationalOrganization", "name": "aulape", "url": "https://aulape.github.io/"}}</script></head><body><div class="wrap">
+<header class="top"><a href="../../"><img src="../../aulape-logo.webp" alt="Logo da aulape" width="36" height="36"> aulape</a></header>
+<nav class="bc"><a href="../../">Início</a> › <a href="../">Laboratórios</a> › Montar e desmontar PC</nav>
+<h1>Montar e desmontar um computador</h1>
+<p>Simulador gratuito para aprender as peças sem risco: toque numa peça e depois no lugar dela no gabinete. Funciona no celular. Desenho próprio da aulape, feito para estudar — num PC real, siga sempre o manual da placa-mãe.</p>
+<p><strong>Segurança em PC de verdade:</strong> desligue e tire da tomada antes de abrir; descarregue a estática do corpo tocando numa parte metálica (ou use pulseira antiestática); nunca force conector — se não entra suave, está no lugar errado.</p>
+<div class="lab-abas" role="tablist" aria-label="Modo">
+<button type="button" class="lab-aba" data-modo="montar" aria-selected="true">🔧 Montar (guiado)</button>
+<button type="button" class="lab-aba" data-modo="desmontar" aria-selected="false">🧰 Desmontar</button>
+<button type="button" class="lab-aba" data-modo="desafio" aria-selected="false">🏆 Desafio sem ajuda</button>
+<button type="button" class="lab-aba" data-modo="diagnostico" aria-selected="false">🩺 Diagnóstico: ache o defeito</button>
+</div>
+<p class="pc-progresso" id="pc-progresso" aria-live="polite"></p>
+<p id="pc-instrucao"></p>
+<div class="pc-palco" id="pc-palco"></div>
+<div class="pc-feedback" id="pc-feedback" aria-live="polite"></div>
+<h2>Peças (toque para selecionar)</h2>
+<div class="pc-pecas" id="pc-pecas"></div>
+<div class="lab-botoes">
+<button type="button" class="btn" id="pc-ligar">⏻ Ligar o PC (teste de boot)</button>
+<button type="button" class="btn2" id="pc-reiniciar">Reiniciar este modo</button>
+</div>
+<div class="lab-console" id="pc-boot" aria-live="polite"></div>
+<p>Especificações deste PC simulado (genéricas, para estudar): placa-mãe ATX soquete genérico, memória DDR4, SSD M.2 NVMe, fonte 500W. Num PC real, compatibilidade se confere no manual da placa-mãe e na lista do fabricante — nunca só pelo encaixe parecido.</p>
+
+<h2>Compatibilidade básica que você precisa saber</h2>
+<ul class="lista">
+<li><strong>Soquete:</strong> processador e placa-mãe precisam do mesmo soquete (ex.: AM4, AM5, LGA1700). Não encaixa = não é compatível.</li>
+<li><strong>Memória:</strong> DDR4 e DDR5 têm encaixe diferente; a placa-mãe aceita só um tipo.</li>
+<li><strong>Fonte:</strong> potência suficiente para o conjunto, com folga — placa de vídeo forte pede fonte mais forte e com o conector certo.</li>
+<li><strong>SSD:</strong> M.2 fininho vai direto na placa-mãe; SSD/HD de 2,5" vai em baia com cabo SATA e energia.</li>
+</ul>
+
+<h2>Desafio rápido: qual é a peça?</h2>
+<div id="pc-quiz"></div>
+
+<section class="card"><h2>Continue de graça</h2>
+<p>Cursos completos com quiz e certificado: <a href="../../cursos/informatica-basica/">Informática Básica e Digitação</a> · <a href="../../cursos/redes-ti/">Redes de Computadores &amp; Suporte de TI</a> · <a href="../../cursos/informatica-para-trabalho/">Informática para o Trabalho</a>.</p>
+<p><a class="btn" href="../../cursos/informatica-basica/">Começar Informática Básica</a></p></section>
+<script defer src="../../pratica.js?v=7.5"></script>
+<script defer src="../../lab-montar-pc.js?v=7.5"></script>
+<footer class="foot">
+<nav aria-label="Páginas da aulape">
+<a href="../../">Início</a><a href="../../cursos/">Cursos</a><a href="../../simulados/">Simulados gratuitos</a><a href="../../pratica/">Aulas práticas</a><a href="../../sobre/">Sobre</a><a href="../../privacidade/">Privacidade</a><a href="../../termos/">Termos de Uso</a><a href="../../contato/">Contato</a>
+</nav>
+<p>aulape — mais de 100 cursos gratuitos com quiz e certificado de conclusão. Feito em Pernambuco para todo o Brasil. Redes sociais: @aulapeoficial.</p>
+</footer>
+</div></body></html>

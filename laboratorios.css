@@ -1,0 +1,41 @@
+/* aulape v7.5 — laboratorios (programar + montar PC) */
+.lab-abas{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.lab-aba{border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:999px;padding:10px 18px;font:inherit;font-weight:800;cursor:pointer;min-height:48px}
+.lab-aba[aria-selected="true"]{background:#0B4F4A;color:#FFF8EC;border-color:#0B4F4A}
+.lab-editor{width:100%;box-sizing:border-box;min-height:220px;padding:14px;border:1px solid var(--bd);border-radius:14px;background:#0B2E2A;color:#EAF6F0;font:15px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:2}
+.lab-editor:focus-visible{outline:3px solid var(--ac2);outline-offset:1px}
+.lab-previa{width:100%;height:320px;border:1px solid var(--bd);border-radius:14px;background:#fff}
+.lab-console{background:#0B2E2A;color:#B7F0C9;border-radius:14px;padding:14px;min-height:90px;white-space:pre-wrap;word-break:break-word;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.lab-console:empty::before{content:"A saída do seu código aparece aqui.";color:#7FA8A0}
+.lab-botoes{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.lab-exemplos{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pc-palco{border:1px solid var(--bd);background:var(--card);border-radius:16px;padding:10px;margin:12px 0}
+.pc-palco svg{width:100%;height:auto;display:block}
+.pc-pecas{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pc-peca{border:2px solid var(--bd);background:var(--card);color:var(--fg);border-radius:12px;padding:12px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:52px}
+.pc-peca[aria-pressed="true"]{border-color:var(--ac);outline:2px solid var(--ac)}
+.pc-peca.feita{opacity:.45;text-decoration:line-through}
+.pc-slot{cursor:pointer}
+.pc-slot:focus-visible{outline:3px solid var(--ac2)}
+.pc-feedback{border-radius:12px;padding:12px 14px;margin:12px 0;border:1px solid var(--bd);background:var(--card)}
+.pc-feedback.ok{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}
+.pc-feedback.err{background:#fff1f2;border-color:#fda4af;color:#881337}
+@media (prefers-color-scheme:dark){
+  .pc-feedback.ok{background:#022c22;color:#6ee7b7}
+  .pc-feedback.err{background:#2a0a12;color:#fda4af}
+  .lab-aba[aria-selected="true"]{background:#8FE3C8;color:#05201C;border-color:#8FE3C8}
+}
+.pc-progresso{font-weight:800}
+.lab-editor-wrap{position:relative;border:1px solid var(--bd);border-radius:14px;background:#0B2E2A;overflow:hidden;margin:6px 0 14px}
+.lab-editor-wrap .lab-editor{border:0;border-radius:0;margin:0;background:transparent;color:transparent;caret-color:#EAF6F0;position:relative;z-index:2;padding-left:52px;resize:vertical}
+.lab-editor-wrap .lab-editor::selection{background:rgba(233,180,76,.35)}
+.lab-realce{position:absolute;inset:0;margin:0;padding:14px 14px 14px 52px;font:15px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#EAF6F0;white-space:pre-wrap;word-break:break-word;overflow:hidden;pointer-events:none;z-index:1}
+.lab-linhas{position:absolute;left:0;top:0;bottom:0;width:40px;padding:14px 8px 14px 0;text-align:right;font:15px/1.55 ui-monospace,Menlo,Consolas,monospace;color:#7FA8A0;border-right:1px solid #17463F;overflow:hidden;pointer-events:none;z-index:1;white-space:pre}
+.tok-str{color:#E9B44C}.tok-com{color:#7FA8A0;font-style:italic}.tok-kw{color:#FFB59A;font-weight:700}.tok-num{color:#8FE3C8}.tok-tag{color:#8FE3C8}
+.lab-previa.celular{max-width:390px;margin:0 auto;display:block;height:560px}
+.fmt-monitor{border:3px solid var(--bd);border-radius:16px;overflow:hidden;margin:12px 0;background:var(--card)}
+.fmt-tela-pc,.fmt-instalador,.fmt-desktop{padding:20px}
+.fmt-bios{background:#0a1a3a;color:#dbe7ff;padding:20px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.fmt-desktop{background:linear-gradient(160deg,#0B4F4A,#083F3A);color:#FFF8EC;min-height:150px}
+.fmt-barra{height:22px;border:1px solid var(--bd);border-radius:999px;overflow:hidden;background:var(--bg)}
+.fmt-barra-fill{height:100%;background:#E4572E;transition:width .5s ease}

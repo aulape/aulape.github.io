@@ -6,7 +6,7 @@
    connect-src 'self' https://*.supabase.co). NÃO usa eval nem scripts inline.
    Tudo é injeção DOM defensiva (MutationObserver): se um âncora não existir,
    o recurso simplesmente não aparece — login/catálogo/Currículo não quebram.
-   Recursos: selo v7.4 · links #/curso/<id> · trilhas · carta de apresentação
+   Recursos: selo v7.5 · links #/curso/<id> · trilhas · carta de apresentação
    + modelo Primeiro emprego · 1ª aula sem cadastro · #/verificar/<codigo> ·
    progresso sincronizado + emissão de certificado verificável (Supabase REST,
    ver SQL-SUPABASE.md) · GoatCounter desativado (placeholder no fim).
@@ -240,12 +240,12 @@
   style.textContent = css;
   (document.head || document.documentElement).appendChild(style);
 
-  /* ---------------- 1. selo de versão -> v7.4 ---------------- */
+  /* ---------------- 1. selo de versão -> v7.5 ---------------- */
   function seloVersao() {
     $$('header span, header div, header p, header strong').forEach(function (n) {
       if (n.children.length) return;
       if (n.textContent && /v[67]\.\d+/.test(n.textContent)) {
-        n.textContent = n.textContent.replace(/v[67]\.\d+ • \d+ Cursos/g, 'v7.4 • 100+ Cursos').replace(/v[67]\.0/g, 'v7.4');
+        n.textContent = n.textContent.replace(/v[67]\.\d+ • \d+ Cursos/g, 'v7.5 • 100+ Cursos').replace(/v[67]\.0/g, 'v7.5');
       }
     });
   }
@@ -929,9 +929,9 @@
     document.querySelectorAll('span,p,h3,div,strong').forEach(function (el) {
       if (el.children.length) return;
       var t = el.textContent;
-      var n = t.replace(/AulaPE v6(\.0)?/g, 'aulape v7.4')
-               .replace(/aulape v7(?!\.4)/gi, 'aulape v7.4')
-               .replace(/v[67]\.\d+ • \d+ Cursos/g, 'v7.4 • 100+ Cursos')
+      var n = t.replace(/AulaPE v6(\.0)?/g, 'aulape v7.5')
+               .replace(/aulape v7(?!\.5)/gi, 'aulape v7.5')
+               .replace(/v[67]\.\d+ • \d+ Cursos/g, 'v7.5 • 100+ Cursos')
                .replace('Avaliação (3 Perguntas)', 'Avaliação (5 Perguntas sorteadas)')
                .replace(/(Melhor pontuação: \d+)\/\d+/, '$1/5')
                .replace(/(Aprovado \(\d+)\/\d+(\))/, '$1/5$2');

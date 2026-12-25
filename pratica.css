@@ -1,0 +1,35 @@
+/* aulape v7.5 — aulas praticas e simulados (reusa cursos/cursos.css + paginas.css) */
+.pr-form{display:grid;gap:10px;margin:12px 0}
+.pr-form label{font-weight:700;display:block}
+.pr-form input,.pr-form select,.pr-form textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--fg);font:inherit;min-height:48px}
+.pr-form input:focus-visible,.pr-form select:focus-visible,.pr-form textarea:focus-visible{outline:3px solid var(--ac2);outline-offset:1px}
+.pr-grid{display:grid;gap:10px}
+@media(min-width:640px){.pr-grid{grid-template-columns:1fr 1fr}}
+.pr-resultado{border:1px solid var(--bd);background:var(--card);border-radius:14px;padding:14px 16px;margin:12px 0}
+.pr-resultado:empty{display:none}
+.pr-resultado .grande{font-size:1.25rem;font-weight:800}
+.pr-erro{border-color:#fda4af;color:#881337;background:#fff1f2}
+@media (prefers-color-scheme:dark){.pr-erro{background:#2a0a12;color:#fda4af}}
+table.pr-tab{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}
+table.pr-tab th,table.pr-tab td{border:1px solid var(--bd);padding:8px 10px;text-align:left}
+table.pr-tab th{background:var(--card)}
+.pr-rolagem{overflow-x:auto}
+details.pr-gabarito{border:1px solid var(--bd);border-radius:14px;padding:12px 16px;margin:12px 0;background:var(--card)}
+details.pr-gabarito summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
+pre.pr-codigo{background:#0B2E2A;color:#EAF6F0;border-radius:14px;padding:14px;overflow-x:auto;font-size:.9rem;line-height:1.55}
+.pr-cenario label{display:block;border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;min-height:44px}
+.pr-cenario label:has(input:checked){border-color:var(--ac);outline:2px solid var(--ac)}
+.pr-cenario input{margin-right:10px;width:20px;height:20px;vertical-align:-4px}
+.pr-feedback{border-radius:12px;padding:12px 14px;margin:8px 0 0}
+.pr-feedback.ok{background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46}
+.pr-feedback.err{background:#fff1f2;border:1px solid #fda4af;color:#881337}
+@media (prefers-color-scheme:dark){.pr-feedback.ok{background:#022c22;color:#6ee7b7}.pr-feedback.err{background:#2a0a12;color:#fda4af}}
+.pr-check label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;min-height:44px}
+.pr-check input{width:22px;height:22px;flex:0 0 auto;margin-top:2px}
+.sim-crono{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:1px solid var(--bd);background:var(--card);border-radius:14px;padding:12px 16px;margin:12px 0}
+.sim-crono .tempo{font-size:1.3rem;font-weight:800;font-variant-numeric:tabular-nums}
+@media print{
+  header.top,nav.bc,.foot,.btn,.btn2,button{display:none!important}
+  body{background:#fff;color:#000}
+  .card,details.pr-gabarito{border-color:#999;background:#fff}
+}

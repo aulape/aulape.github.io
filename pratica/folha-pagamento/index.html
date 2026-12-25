@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0B4F4A">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Aula prática de folha de pagamento: monte um holerite — gratuita e sem cadastro | aulape</title><meta name="description" content="Aula prática gratuita de folha de pagamento sem cadastro: monte um holerite de exemplo com salário, horas extras, faltas e descontos editáveis, entendendo bruto, INSS, FGTS e líquido."><link rel="canonical" href="https://aulape.github.io/pratica/folha-pagamento/">
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="apple-touch-icon" href="../../icon-192.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AulaPE"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Aula prática de folha de pagamento: monte um holerite — gratuita e sem cadastro | aulape"><meta property="og:description" content="Aula prática gratuita de folha de pagamento sem cadastro: monte um holerite de exemplo com salário, horas extras, faltas e descontos editáveis, entendendo bruto, INSS, FGTS e líquido.">
+<meta property="og:url" content="https://aulape.github.io/pratica/folha-pagamento/"><meta property="og:image" content="https://aulape.github.io/og-image.webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="aulape: mais de 100 cursos gratuitos com quiz e certificado">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://aulape.github.io/og-image.webp">
+<link rel="stylesheet" href="../../cursos/cursos.css"><link rel="stylesheet" href="../../paginas.css"><link rel="stylesheet" href="../../pratica.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Aula prática de folha de pagamento: monte um holerite", "description": "Aula prática gratuita de folha de pagamento sem cadastro: monte um holerite de exemplo com salário, horas extras, faltas e descontos editáveis, entendendo bruto, INSS, FGTS e líquido.", "url": "https://aulape.github.io/pratica/folha-pagamento/", "inLanguage": "pt-BR", "isAccessibleForFree": true, "learningResourceType": "Aula prática com exercícios", "provider": {"@type": "EducationalOrganization", "name": "aulape", "url": "https://aulape.github.io/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "aulape", "item": "https://aulape.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Aulas práticas", "item": "https://aulape.github.io/pratica/"}, {"@type": "ListItem", "position": 3, "name": "Aula prática de folha de pagamento: monte um holerite", "item": "https://aulape.github.io/pratica/folha-pagamento/"}]}</script></head><body><div class="wrap">
+<header class="top"><a href="../../"><img src="../../aulape-logo.webp" alt="Logo da aulape" width="36" height="36"> aulape</a></header>
+<nav class="bc"><a href="../../">Início</a> › <a href="../">Aulas práticas</a> › Aula prática de folha de pagamento: monte um holerite</nav>
+<h1>Aula prática de folha de pagamento: monte um holerite</h1>
+<p>Monte um holerite (contracheque) de exemplo e entenda cada linha. Os campos são editáveis para você treinar com valores diferentes.</p>
+<p><strong>Aviso importante:</strong> alíquotas e faixas de INSS e outros descontos mudam com o tempo. Confira sempre a tabela oficial vigente. Isto é um exercício de estudo, não um cálculo oficial de folha.</p>
+<div class="pr-form pr-grid">
+<label>Salário base (R$) <input id="h-salario" inputmode="decimal" placeholder="Ex.: 1800"></label>
+<label>Horas extras e adicionais (R$) <input id="h-extras" inputmode="decimal" placeholder="Ex.: 200"></label>
+<label>Desconto de faltas (R$) <input id="h-faltas" inputmode="decimal" placeholder="Ex.: 0"></label>
+<label>INSS do exercício (%) <input id="h-inss" inputmode="decimal" placeholder="Ex.: 9"></label>
+<label>Outros descontos (R$) <input id="h-outros" inputmode="decimal" placeholder="Ex.: 50"></label>
+</div>
+<p><button type="button" class="btn" id="calc-holerite">Montar holerite</button></p>
+<div class="pr-resultado" id="res-holerite" aria-live="polite"></div>
+<h2>Como ler o resultado</h2>
+<ol>
+<li><strong>Bruto</strong> = salário + extras − faltas. É a base das contas.</li>
+<li><strong>INSS</strong> desconta do salário e conta para aposentadoria e benefícios. A porcentagem real depende da faixa salarial vigente.</li>
+<li><strong>FGTS</strong> não desconta de você: o empregador deposita 8% do bruto numa conta no seu nome.</li>
+<li><strong>Líquido</strong> = bruto − INSS − outros descontos. É o que cai na conta.</li>
+</ol>
+<details class="pr-gabarito"><summary>Exemplo resolvido</summary>
+<p>Salário R$ 1.800 + extras R$ 200 − faltas R$ 0 = bruto R$ 2.000. INSS de exercício a 9% = R$ 180. Outros descontos R$ 50. Líquido = 2.000 − 180 − 50 = <strong>R$ 1.770</strong>. FGTS depositado pelo empregador: 8% de 2.000 = R$ 160.</p></details>
+<h2>Desafio final</h2>
+<p>Refaça com salário de R$ 2.500, extras de R$ 0, uma falta de R$ 83,33 e outros descontos de R$ 0. Quanto muda o líquido em relação a um mês sem falta? Confira na calculadora.</p>
+<section class="card"><h2>Continue de graça</h2>
+<p>Cursos completos com quiz e certificado: <a href="../../cursos/folha-pagamento-basica/">Folha de Pagamento Básica</a> · <a href="../../cursos/departamento-pessoal/">Departamento Pessoal</a> · <a href="../../cursos/direitos-trabalhador-clt/">Direitos do Trabalhador CLT</a>.</p>
+<p>Depois, teste o que aprendeu no <a href="../../simulados/departamento-pessoal-folha/">simulado relacionado</a> (grátis, sem cadastro, gabarito comentado).</p>
+<p><a class="btn" href="../../cursos/folha-pagamento-basica/">Começar o curso de Folha de Pagamento Básica</a></p></section>
+<script defer src="../../pratica.js?v=7.5"></script>
+<footer class="foot">
+<nav aria-label="Páginas da aulape">
+<a href="../../">Início</a><a href="../../cursos/">Cursos</a><a href="../../simulados/">Simulados gratuitos</a><a href="../../pratica/">Aulas práticas</a><a href="../../sobre/">Sobre</a><a href="../../privacidade/">Privacidade</a><a href="../../termos/">Termos de Uso</a><a href="../../contato/">Contato</a>
+</nav>
+<p>aulape — mais de 100 cursos gratuitos com quiz e certificado de conclusão. Feito em Pernambuco para todo o Brasil. Redes sociais: @aulapeoficial.</p>
+</footer>
+</div></body></html>
