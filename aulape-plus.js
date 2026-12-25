@@ -245,7 +245,7 @@
     $$('header span, header div, header p, header strong').forEach(function (n) {
       if (n.children.length) return;
       if (n.textContent && /v[67]\.\d+/.test(n.textContent)) {
-        n.textContent = n.textContent.replace(/v[67]\.\d+ • \d+ Cursos/g, 'v7.5 • 100+ Cursos').replace(/v[67]\.0/g, 'v7.5');
+        n.textContent = n.textContent.replace(/v[67]\.\d+ • \d+ Cursos/g, 'v7.6 • 100+ Cursos').replace(/v[67]\.0/g, 'v7.5');
       }
     });
   }
@@ -509,7 +509,7 @@
     box.setAttribute('data-sig', sig);
     box.textContent = '';
     if (!ids.length) return;
-    box.appendChild(el('p', 'ap-sub', '🎓 Certificados verificáveis emitidos (código para o LinkedIn e para comprovação):'));
+    box.appendChild(el('p', 'ap-sub', '🎓 Certificados verificáveis emitidos — curso livre (Lei 9.394/96), registrados no servidor com código e QR. No LinkedIn, use o código e o link de verificação; não é diploma nem tem reconhecimento do MEC:'));
     ids.forEach(function (id) {
       var c = POR_ID[id]; if (!c) return;
       var link = SITE + '#/verificar/' + certs[id];
@@ -517,7 +517,11 @@
       p.style.fontSize = '.8rem'; p.style.margin = '.2rem 0';
       var b = el('button', 'ap-btn2', 'Copiar link de verificação'); b.type = 'button';
       b.addEventListener('click', function () { copiar(link, 'Link de verificação copiado!'); });
-      p.appendChild(b); box.appendChild(p);
+      var bImp = el('button', 'ap-btn2', 'Imprimir certificado (frente e verso)'); bImp.type = 'button';
+      bImp.addEventListener('click', function () {
+        window.open(SITE + 'certificado/?codigo=' + encodeURIComponent(certs[id]), '_blank');
+      });
+      p.appendChild(b); p.appendChild(document.createTextNode(' ')); p.appendChild(bImp); box.appendChild(p);
     });
   }
 
@@ -669,12 +673,17 @@
         var data = rowCert.data_emissao ? new Date(rowCert.data_emissao).toLocaleDateString('pt-BR') : '';
         detalhe.appendChild(el('p', null, 'Aluno(a): ' + esc(rowCert.nome)));
         detalhe.appendChild(el('p', null, 'Curso: ' + esc(rowCert.curso)));
-        if (data) detalhe.appendChild(el('p', null, 'Emitido em: ' + data));
-        detalhe.appendChild(el('p', 'ap-sub', 'Código ' + codigo + ' · AulaPE — cursos gratuitos com certificado · aulape.github.io'));
+        if (rowCert.carga_horaria) detalhe.appendChild(el('p', null, 'Carga horária: ' + esc(rowCert.carga_horaria)));
+        if (rowCert.nota != null) detalhe.appendChild(el('p', null, 'Nota do quiz: ' + rowCert.nota + '/5 (critério de aprovação: 60%)'));
+        if (data) detalhe.appendChild(el('p', null, 'Conclusão/emissão: ' + data));
+        detalhe.appendChild(el('p', null, 'Emissor: aulape — cursos livres gratuitos · Responsável: Edvaldo Marcelo de Araujo Silva'));
+        detalhe.appendChild(el('p', 'ap-sub', 'Certificado de curso livre de qualificação (Lei 9.394/96); não equivale a diploma técnico, de graduação ou pós-graduação. Aceitação para horas complementares, títulos ou progressão depende das regras da instituição/edital.'));
+        detalhe.appendChild(el('p', 'ap-sub', 'Código ' + codigo + ' · aulape.github.io'));
       } else {
         status.className = 'ap-verify-bad';
         status.textContent = '❌ Certificado não encontrado';
         detalhe.appendChild(el('p', null, 'Nenhum certificado com o código "' + codigo + '" foi encontrado. Confira se o código foi digitado corretamente (sem espaços).'));
+        detalhe.appendChild(el('p', 'ap-sub', 'Certificados antigos no formato AULAPE-XXXXXX-#### foram emitidos só no aparelho do aluno, antes do registro no servidor: eles não aparecem aqui. O aluno pode entrar na conta e emitir o certificado novo com código AP-XXXX-XXXX-XXXX, sem custo.'));
       }
     }
     function indisponivel() {
@@ -691,7 +700,7 @@
         if (res.ok) { exibir(Array.isArray(res.dados) ? res.dados[0] : res.dados); return null; }
         if (!tabelaAusente(res)) { indisponivel(); return null; }
         return rest('certificados_aulape?codigo=eq.' + encodeURIComponent(codigo) +
-                    '&select=codigo,nome,curso,data_emissao');
+                    '&select=codigo,nome,curso,data_emissao,carga_horaria,nota');
       })
       .then(function (res) {
         if (!res) return;
@@ -783,19 +792,37 @@
               return null;
             }
             if (!res.ok) return null;
-            var codigo = gerarCodigo();
-            return rest('certificados_aulape', {
-              method: 'POST', token: s.token, prefer: 'return=minimal',
-              body: { codigo: codigo, user_id: s.userId, nome: nome, curso: c.titulo,
-                      curso_id: c.id, data_emissao: new Date().toISOString() }
-            }).then(function (ins) {
-              if (ins.ok) {
-                certs[c.id] = codigo;
+            /* Preferido: RPC que confere o progresso NO SERVIDOR (aulas +
+               quiz >= 60%) antes de emitir e gera o código lá. */
+            return rest('rpc/emitir_certificado', {
+              method: 'POST', token: s.token,
+              body: { p_curso_id: c.id, p_curso: c.titulo, p_nome: nome,
+                      p_carga_horaria: c.horas, p_total_aulas: c.totalAulas,
+                      p_conteudo: (c.descricao || '') }
+            }).then(function (rpc) {
+              var linha = rpc.ok && (Array.isArray(rpc.dados) ? rpc.dados[0] : rpc.dados);
+              if (linha && linha.codigo) {
+                certs[c.id] = linha.codigo;
                 lsSet('aulape_v7_certs_' + s.email, certs);
                 atualizarCertsNoPainel();
-              } else if (ins.status === 409) {
-                delete certTentados[c.id]; /* já existia: próximo ciclo lê o código */
+                return null;
               }
+              if (!tabelaAusente(rpc)) { delete certTentados[c.id]; return null; }
+              /* RPC ainda não instalada: emissão antiga pelo cliente. */
+              var codigo = gerarCodigo();
+              return rest('certificados_aulape', {
+                method: 'POST', token: s.token, prefer: 'return=minimal',
+                body: { codigo: codigo, user_id: s.userId, nome: nome, curso: c.titulo,
+                        curso_id: c.id, data_emissao: new Date().toISOString() }
+              }).then(function (ins) {
+                if (ins.ok) {
+                  certs[c.id] = codigo;
+                  lsSet('aulape_v7_certs_' + s.email, certs);
+                  atualizarCertsNoPainel();
+                } else if (ins.status === 409) {
+                  delete certTentados[c.id];
+                }
+              });
             });
           })
           .catch(function () { delete certTentados[c.id]; });
@@ -888,7 +915,7 @@
 
   /* API mínima p/ depuração/coordenador (sem dados sensíveis). */
   window.AulaPEPlus = {
-    versao: '7.1',
+    versao: '7.6',
     cursos: function () { return CURSOS.slice(); },
     certificados: certsLocais,
     sincronizar: sincronizar
@@ -929,9 +956,9 @@
     document.querySelectorAll('span,p,h3,div,strong').forEach(function (el) {
       if (el.children.length) return;
       var t = el.textContent;
-      var n = t.replace(/AulaPE v6(\.0)?/g, 'aulape v7.5')
-               .replace(/aulape v7(?!\.5)/gi, 'aulape v7.5')
-               .replace(/v[67]\.\d+ • \d+ Cursos/g, 'v7.5 • 100+ Cursos')
+      var n = t.replace(/AulaPE v6(\.0)?/g, 'aulape v7.6')
+               .replace(/aulape v7(?!\.6)/gi, 'aulape v7.6')
+               .replace(/v[67]\.\d+ • \d+ Cursos/g, 'v7.6 • 100+ Cursos')
                .replace('Avaliação (3 Perguntas)', 'Avaliação (5 Perguntas sorteadas)')
                .replace(/(Melhor pontuação: \d+)\/\d+/, '$1/5')
                .replace(/(Aprovado \(\d+)\/\d+(\))/, '$1/5$2');

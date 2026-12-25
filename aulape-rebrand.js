@@ -235,7 +235,7 @@
       'Sim. Aulas, videoaulas, quiz, simulados e certificado de conclusão são gratuitos. ' +
       'Você só cria uma conta gratuita para salvar seu progresso e emitir o certificado.'],
      ['O certificado é válido?',
-      'É certificado de curso livre (Lei nº 9.394/96), com frente, verso com o conteúdo ' +
+      'É certificado de curso livre (Lei nº 9.394/96), registrado no servidor, com frente, verso com o conteúdo ' +
       'programático e código verificável com QR. Ele comprova a conclusão do curso e ' +
       'enriquece o currículo, mas não é diploma nem tem reconhecimento do MEC; a aceitação ' +
       'para horas complementares depende das regras de cada instituição.'],
@@ -299,7 +299,7 @@
       'e preparo para o emprego CLT — do seu celular, no seu ritmo, sem pagar nada.'));
     var stats = el('div', 'rb-stats');
     [['100+', 'cursos gratuitos'], ['Grátis', 'para sempre'],
-     ['Certificado', 'verificável com QR'], ['3', 'simulados gratuitos']].forEach(function (s) {
+     ['Certificado', 'verificável com QR'], ['14', 'simulados gratuitos']].forEach(function (s) {
       var d = el('div');
       d.appendChild(el('b', null, s[0]));
       d.appendChild(el('span', null, s[1]));

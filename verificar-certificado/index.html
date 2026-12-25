@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0B4F4A">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Verificar certificado — aulape cursos livres gratuitos</title>
+<meta name="description" content="Confira a autenticidade de um certificado de curso livre da aulape pelo código AP-XXXX-XXXX-XXXX: aluno, curso, carga horária, nota e data, sem cadastro.">
+<link rel="canonical" href="https://aulape.github.io/verificar-certificado/">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<meta property="og:title" content="Verificar certificado | aulape"><meta property="og:description" content="Confira um certificado de curso livre da aulape pelo código, sem cadastro.">
+<meta property="og:url" content="https://aulape.github.io/verificar-certificado/"><meta property="og:image" content="https://aulape.github.io/og-image.webp">
+<link rel="stylesheet" href="../certificado.css">
+</head><body><main>
+<nav><a href="../">← aulape</a> · <a href="../cursos-gratuitos/">Cursos gratuitos</a></nav>
+<h1>Verificar certificado</h1>
+<p>Digite o código do certificado (formato <strong>AP-XXXX-XXXX-XXXX</strong>) ou abra o QR Code impresso nele. A consulta mostra só os dados mínimos do certificado — nome do aluno, curso, carga horária, nota e data. Não mostra e-mail nem CPF, e não lista certificados de outras pessoas.</p>
+<form id="ver-form"><label for="ver-codigo">Código do certificado</label><br>
+<input id="ver-codigo" placeholder="AP-XXXX-XXXX-XXXX" autocomplete="off" required>
+<button type="submit">Verificar</button></form>
+<div id="ver-resultado" aria-live="polite"></div>
+<h2>O que é este certificado?</h2>
+<p>É certificado de <strong>curso livre de qualificação</strong> (Lei 9.394/96), emitido pela <strong>aulape — cursos livres gratuitos</strong>, responsável Edvaldo Marcelo de Araujo Silva, para quem concluiu todas as aulas e foi aprovado no quiz com pelo menos 60%. Ele <strong>não equivale a diploma</strong> técnico, de graduação ou pós-graduação e não tem reconhecimento do MEC. Aceitação para horas complementares, títulos ou progressão depende das regras da instituição ou do edital.</p>
+</main>
+<script defer src="../certificado.js?v=7.6"></script>
+</body></html>

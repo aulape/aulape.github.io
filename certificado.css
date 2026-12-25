@@ -1,0 +1,16 @@
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#FFF8EC;color:#173a36;line-height:1.55}
+@media(prefers-color-scheme:dark){body{background:#05201C;color:#e8f2ef}}
+main{max-width:820px;margin:0 auto;padding:1.2rem}
+a{color:#B93A17}@media(prefers-color-scheme:dark){a{color:#ffb59d}}
+input,button{font:inherit;padding:.7rem .9rem;border-radius:.6rem}
+input{border:1px solid #999;min-width:min(320px,80vw);text-transform:uppercase}
+button{background:#0B4F4A;color:#fff;border:0;cursor:pointer;font-weight:700}
+.cert-frente,.cert-verso{background:#fff;color:#173a36;border:3px solid #0B4F4A;border-radius:1rem;padding:2rem;margin:1rem 0;text-align:center}
+.cert-verso{text-align:left}
+.cert-marca{font-weight:800;letter-spacing:.04em;color:#B93A17}
+.cert-nome{font-size:1.8rem;font-weight:800;margin:.4rem 0}
+.cert-assinatura{margin:2.2rem auto 1rem;max-width:340px}
+.cert-assinatura span{display:block;border-bottom:1px solid #173a36;height:1.6rem}
+.cert-qr svg{width:150px;height:150px}
+.cert-aviso{font-size:.8rem;opacity:.85}
+@media print{body{background:#fff}.cert-acoes,nav{display:none}.cert-frente,.cert-verso{page-break-after:always;border-color:#000}}
