@@ -12,10 +12,11 @@ jobs:
       - name: Descompactar pacote por cima do site
         run: |
           for z in aulape-*-publicar.zip; do unzip -o "$z"; rm "$z"; done
+          rm -f .github/workflows/publicar-v77.yml
       - name: Commitar
         run: |
           git config user.name "aulape-bot"
           git config user.email "aulape-bot@users.noreply.github.com"
           git add -A
-          git commit -m "aulape: publicar pacote (laboratorios jogo v7.7 / atualizacoes)" || echo "nada para commitar"
+          git commit -m "aulape v7.8: laboratorios como jogo + Jornada aulape com os 127 cursos em /jogo/" || echo "nada para commitar"
           git push
