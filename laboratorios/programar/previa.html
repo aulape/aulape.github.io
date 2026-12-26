@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; form-action 'none'; base-uri 'none'">
+<title>Prévia</title></head><body>
+<script>
+window.addEventListener('message', function ev(e) {
+  if (e.source !== parent || e.origin !== location.origin || !e.data || typeof e.data.previa !== 'string') return;
+  window.removeEventListener('message', ev);
+  document.open(); document.write(e.data.previa); document.close();
+});
+parent.postMessage({ aulapeLab: true, tipo: 'pronta' }, location.origin);
+</script>
+</body></html>

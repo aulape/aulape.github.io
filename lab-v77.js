@@ -196,6 +196,12 @@
       try{localStorage.setItem('aulape-lab-historico',JSON.stringify(h.slice(0,10)));}catch(e){}
       mostrarHist();
     }
+    var consoleCaixa=$('limpar-console-web');
+    if(consoleCaixa){
+      var depois=consoleCaixa.parentNode.nextElementSibling;
+      if(depois&&depois.parentNode) depois.parentNode.insertBefore(ferramentas,depois.nextSibling);
+      ferramentas.parentNode.insertBefore(histBox,ferramentas.nextSibling);
+    }
     mostrarHist();
     $('v77-limpar-historico').addEventListener('click',function(){
       try{localStorage.removeItem('aulape-lab-historico');}catch(e){} mostrarHist();

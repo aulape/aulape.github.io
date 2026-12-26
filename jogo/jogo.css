@@ -46,3 +46,11 @@ button:hover,button:focus-visible{outline:3px solid var(--mostarda);outline-offs
 .jg-rodape{max-width:980px;margin:0 auto;padding:1rem;color:var(--suave);font-size:.95rem}
 @media (max-width:480px){.jg-hero h1{font-size:1.6rem}.jg-fase{width:100%}}
 @media (prefers-reduced-motion:reduce){.jg-barra i{transition:none}}
+
+.jg-principal{background:#B93A17;border-color:#B93A17;color:#fff;flex:1 1 100%;font-size:1.1rem}
+.jg-busca{display:block;font-weight:700;margin-bottom:.6rem}
+.jg-busca input{display:block;width:100%;max-width:560px;font:inherit;min-height:48px;padding:.5rem .8rem;border-radius:.8rem;border:2px solid var(--borda);background:var(--cartao);color:var(--texto)}
+#jg-resultados{margin-bottom:.8rem}
+#jg-missao,#jg-mapa-secao{scroll-margin-top:90px}
+[hidden]{display:none!important}
+@media (max-width:600px){.jg-topo{position:static}#jg-missao,#jg-mapa-secao{scroll-margin-top:8px}}

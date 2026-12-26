@@ -10,18 +10,26 @@
   var MUNDOS = window.JOGO_MUNDOS || [];
   var TOTAL = MUNDOS.reduce(function (s, m) { return s + m.fases.length; }, 0);
   var SUPABASE_URL = 'https://bkfkslglxuzuwdboyjfc.supabase.co';
-  var SUPABASE_ANON = document.querySelector('meta[name="sb-anon"]') ? '' : null;
+  /* chave anon pública (a mesma do site); o acesso é limitado pelo RLS */
+  var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJrZmtzbGdseHV6dXdkYm95amZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1MTgxODUsImV4cCI6MjExMzA5NDE4NX0.D6yYwTw0R9FrRcp4BZV_fPynt1EVHTK1XcMI0CvjgE4';
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function lsGet(k, p) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : p; } catch (e) { return p; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function hoje() { return new Date().toISOString().slice(0, 10); }
+  function diaLocal(d) {
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function hoje() { return diaLocal(new Date()); }
 
-  var estado = lsGet('aulape-jogo-v1', null) || {
-    xp: 0, moedas: 0, fases: {}, chefes: {}, dias: [],
-    avatar: { cor: '#0B4F4A', chapeu: '🎓' }, diaria: { data: '', feita: false }
-  };
+  function novoEstado() {
+    return { xp: 0, moedas: 0, fases: {}, chefes: {}, dias: [], chapeus: [], erros: [],
+      avatar: { cor: '#0B4F4A', chapeu: '🎓' }, diaria: { data: '', feita: false } };
+  }
+  var estado = lsGet('aulape-jogo-v1', null) || novoEstado();
+  if (!estado.erros) estado.erros = [];
+  /* quem já usava um chapéu pago continua dono dele */
+  if (!estado.chapeus) estado.chapeus = [estado.avatar.chapeu];
   function salvar() { lsSet('aulape-jogo-v1', estado); sincronizar(); }
 
   /* cursos já concluídos no progresso normal (logado ou guest) */
@@ -54,7 +62,7 @@
     var seq = 0, d = new Date();
     if (!dias[hoje()]) d.setDate(d.getDate() - 1);
     for (;;) {
-      var s = d.toISOString().slice(0, 10);
+      var s = diaLocal(d);
       if (!dias[s]) break;
       seq++; d.setDate(d.getDate() - 1);
     }
@@ -100,23 +108,52 @@
     } catch (e) {}
     return null;
   }
-  var syncTimer = null;
-  function sincronizar() {
+  var syncTimer = null, baixou = false;
+  function cabecalhos(s, extra) {
+    var h = { 'apikey': SUPABASE_ANON, 'Authorization': 'Bearer ' + s.token, 'Content-Type': 'application/json' };
+    if (extra) h.Prefer = extra;
+    return h;
+  }
+  function mesclar(a, b) {
+    var r = { xp: Math.max(a.xp || 0, b.xp || 0), moedas: Math.max(a.moedas || 0, b.moedas || 0),
+      fases: {}, chefes: {}, dias: [], avatar: a.avatar || b.avatar, diaria: a.diaria || b.diaria,
+      chapeus: [], erros: a.erros || b.erros || [], ultimo: a.ultimo || b.ultimo, dono: a.dono };
+    [b, a].forEach(function (e) {
+      Object.keys(e.fases || {}).forEach(function (k) {
+        if (!r.fases[k] || e.fases[k].estrelas >= r.fases[k].estrelas) r.fases[k] = e.fases[k];
+      });
+      Object.keys(e.chefes || {}).forEach(function (k) { r.chefes[k] = e.chefes[k]; });
+      (e.dias || []).forEach(function (d) { if (r.dias.indexOf(d) < 0) r.dias.push(d); });
+      (e.chapeus || []).forEach(function (c) { if (r.chapeus.indexOf(c) < 0) r.chapeus.push(c); });
+    });
+    return r;
+  }
+  function baixar() {
     var s = sessao();
     if (!s || !window.fetch) return;
+    fetch(SUPABASE_URL + '/rest/v1/jogo_aulape?select=dados&user_id=eq.' + encodeURIComponent(s.userId),
+      { headers: cabecalhos(s) })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (l) {
+        var remoto = l && l[0] && l[0].dados;
+        /* outra conta usou este aparelho: não mistura o progresso */
+        var outro = estado.dono && estado.dono !== s.userId;
+        if (outro) estado = novoEstado();
+        if (remoto && remoto.fases) estado = outro ? mesclar(remoto, estado) : mesclar(estado, remoto);
+        estado.dono = s.userId; baixou = true;
+        salvar(); desenharHud(); desenharMundos();
+      })
+      .catch(function () { /* sem tabela ou sem rede: fica local */ });
+  }
+  function sincronizar() {
+    var s = sessao();
+    if (!s || !window.fetch || !baixou) return;
     clearTimeout(syncTimer);
     syncTimer = setTimeout(function () {
-      /* A chave anon pública é a mesma do site; lida do bundle principal
-         não é possível aqui, então usamos o endpoint com o token do aluno
-         e apikey = token (o PostgREST aceita o JWT como apikey). */
       fetch(SUPABASE_URL + '/rest/v1/jogo_aulape?on_conflict=user_id', {
-        method: 'POST',
-        headers: { 'apikey': s.token, 'Authorization': 'Bearer ' + s.token,
-                   'Content-Type': 'application/json',
-                   'Prefer': 'resolution=merge-duplicates,return=minimal' },
-        body: JSON.stringify({ user_id: s.userId, dados: estado,
-                               atualizado_em: new Date().toISOString() })
-      }).catch(function () { /* tabela pode ainda não existir: fica local */ });
+        method: 'POST', headers: cabecalhos(s, 'resolution=merge-duplicates,return=minimal'),
+        body: JSON.stringify({ user_id: s.userId, dados: estado, atualizado_em: new Date().toISOString() })
+      }).catch(function () {});
     }, 1500);
   }
 
@@ -130,7 +167,13 @@
   /* ---------- HUD ---------- */
   function desenharHud() {
     var feitas = fasesFeitas();
-    var pct = Math.min(100, Math.round(estado.xp / xpProximoNivel() * 100));
+    var base = (nivel() - 1) * (nivel() - 1) * 100;
+    var pct = Math.round((estado.xp - base) / (xpProximoNivel() - base) * 100);
+    var p = proximaFase();
+    $('jg-continuar').textContent = p ? '▶ Jogar: ' + p.f.titulo : '🏆 Todas as fases concluídas';
+    $('jg-continuar').disabled = !p;
+    $('jg-revisar').textContent = '🔁 Revisar erros (' + estado.erros.length + ')';
+    $('jg-revisar').hidden = !estado.erros.length;
     $('jg-hud').innerHTML =
       '<span class="jg-chip"><span class="jg-avatar" style="color:' + esc(estado.avatar.cor) + '">' +
         esc(estado.avatar.chapeu) + '🧑</span> Nível ' + nivel() + '</span>' +
@@ -199,7 +242,7 @@
   function carregarQuiz(m, cb) {
     if (window.JOGO_QUIZ && window.JOGO_QUIZ[m.slug]) return cb(window.JOGO_QUIZ[m.slug]);
     var s = document.createElement('script');
-    s.src = './dados/' + m.slug + '.js?v=7.8';
+    s.src = './dados/' + m.slug + '.js?v=7.9';
     s.onload = function () { cb((window.JOGO_QUIZ || {})[m.slug] || {}); };
     s.onerror = function () { cb({}); };
     document.head.appendChild(s);
@@ -225,13 +268,17 @@
         '<div class="jg-feedback" hidden></div>' + (extrasHtml || '');
       var opcoes = box.querySelector('.jg-opcoes');
       var fb = box.querySelector('.jg-feedback');
-      q.opcoes.forEach(function (op, oi) {
+      sortear(q.opcoes.map(function (_, i) { return i; }), q.opcoes.length).forEach(function (oi, pos) {
+        var op = q.opcoes[oi];
         var b = document.createElement('button');
-        b.type = 'button'; b.className = 'jg-opcao'; b.textContent = op;
+        b.type = 'button'; b.className = 'jg-opcao'; b.textContent = (pos + 1) + ') ' + op;
+        b.setAttribute('data-i', oi);
         b.addEventListener('click', function () {
           var certa = oi === q.correta;
           if (certa) acertos++;
-          Array.prototype.forEach.call(opcoes.children, function (x, xi) {
+          anotarErro(q, certa);
+          Array.prototype.forEach.call(opcoes.children, function (x) {
+            var xi = Number(x.getAttribute('data-i'));
             x.disabled = true;
             if (xi === q.correta) x.classList.add('certa');
             else if (xi === oi) x.classList.add('errada');
@@ -250,9 +297,81 @@
     }
     mostrar();
   }
+  function anotarErro(q, certa) {
+    if (!q.origem) return;
+    estado.erros = estado.erros.filter(function (e) { return e.p !== q.pergunta; });
+    if (!certa) estado.erros.unshift({ m: q.origem.m, f: q.origem.f, p: q.pergunta });
+    estado.erros = estado.erros.slice(0, 40);
+    salvar();
+  }
+  function marcar(m, id, lista) {
+    return lista.map(function (q) { q.origem = { m: m.slug, f: id }; return q; });
+  }
+  document.addEventListener('keydown', function (ev) {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
+    var b = $('jg-missao').hidden ? null : $('jg-missao').querySelectorAll('.jg-opcao')[Number(ev.key) - 1];
+    if (b && !b.disabled) b.click();
+  });
+  function revisarErros() {
+    var itens = estado.erros.slice(0, 5), perguntas = [], faltam = itens.length;
+    if (!faltam) return;
+    itens.forEach(function (e) {
+      var m = MUNDOS.filter(function (x) { return x.slug === e.m; })[0];
+      if (!m) { if (!--faltam) iniciar(); return; }
+      carregarQuiz(m, function (quiz) {
+        (quiz[e.f] || []).forEach(function (q) { if (q.pergunta === e.p) perguntas.push(marcar(m, e.f, [q])[0]); });
+        if (!--faltam) iniciar();
+      });
+    });
+    function iniciar() {
+      if (!perguntas.length) return;
+      jogarPerguntas('🔁 Revisão dos erros', 'Perguntas que você errou. Acertou, ela sai da lista.',
+        perguntas, function (acertos, box) {
+          estado.xp += acertos * 5;
+          if (acertos) marcarDia();
+          salvar(); desenharHud();
+          box.innerHTML = '<h2>🔁 Revisão feita</h2><p>Você acertou ' + acertos + ' de ' + perguntas.length +
+            ' e ganhou <strong>+' + (acertos * 5) + ' XP</strong>.</p><p><button type="button" id="jg-voltar">Fechar</button></p>';
+          $('jg-voltar').addEventListener('click', function () { box.hidden = true; });
+        });
+    }
+  }
+  function proximaFase() {
+    var lista = MUNDOS.slice().sort(function (a, b) { return (b.slug === estado.ultimo) - (a.slug === estado.ultimo); });
+    for (var i = 0; i < lista.length; i++) {
+      for (var k = 0; k < lista[i].fases.length; k++) {
+        if (!estrelasFase(lista[i].fases[k])) return { m: lista[i], f: lista[i].fases[k] };
+      }
+    }
+    return null;
+  }
+  function jogarFase(m, f) { abrirMundo(m); abrirMissao(m, f); }
+  function semAcento(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  $('jg-continuar').addEventListener('click', function () {
+    var p = proximaFase();
+    if (p) jogarFase(p.m, p.f);
+  });
+  $('jg-revisar').addEventListener('click', revisarErros);
+  $('jg-busca').addEventListener('input', function () {
+    var termo = semAcento(this.value.trim()), box = $('jg-resultados');
+    box.innerHTML = '';
+    if (termo.length < 2) return;
+    var achados = [];
+    MUNDOS.forEach(function (m) { m.fases.forEach(function (f) {
+      if (semAcento(f.titulo).indexOf(termo) >= 0) achados.push({ m: m, f: f });
+    }); });
+    if (!achados.length) box.textContent = 'Nenhum curso com esse nome.';
+    achados.slice(0, 8).forEach(function (a) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = a.f.icone + ' ' + a.f.titulo;
+      b.addEventListener('click', function () { jogarFase(a.m, a.f); });
+      box.appendChild(b);
+    });
+  });
   function abrirMissao(m, f) {
+    estado.ultimo = m.slug;
     carregarQuiz(m, function (quiz) {
-      var perguntas = sortear(quiz[f.id] || [], 3);
+      var perguntas = marcar(m, f.id, sortear(quiz[f.id] || [], 3));
       if (!perguntas.length) return;
       var extras = '<p>📚 <a href="../#/curso/' + encodeURIComponent(f.id) + '">Abrir o curso ' +
         esc(f.titulo) + '</a> · 🛠️ <a href="' + esc(f.rel) + '">' + esc(f.relNome) + '</a></p>';
@@ -291,7 +410,7 @@
     carregarQuiz(m, function (quiz) {
       var todas = [];
       m.fases.forEach(function (f) {
-        (quiz[f.id] || []).forEach(function (q) { todas.push(q); });
+        marcar(m, f.id, quiz[f.id] || []).forEach(function (q) { todas.push(q); });
       });
       var perguntas = sortear(todas, 8);
       var extras = '<p>📝 Treine também no <a href="' + esc(m.chefeLink) + '">' + esc(m.chefeNome) + '</a>.</p>';
@@ -336,7 +455,7 @@
       }).join('') + '</div><p><strong>Chapéu</strong> (moedas só do jogo, sem dinheiro real):</p>' +
       '<div class="jg-cores">' + CHAPEUS.map(function (ch) {
         return '<button type="button" data-chapeu="' + ch[0] + '" data-custo="' + ch[1] + '">' +
-          ch[0] + (ch[1] ? ' · ' + ch[1] + '🪙' : ' · grátis') + '</button>';
+          ch[0] + (!ch[1] ? ' · grátis' : estado.chapeus.indexOf(ch[0]) >= 0 ? ' · seu ✅' : ' · ' + ch[1] + '🪙') + '</button>';
       }).join('') + '</div><p id="jg-avatar-msg"></p>';
     p.querySelectorAll('[data-cor]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -348,12 +467,13 @@
       b.addEventListener('click', function () {
         var custo = Number(b.getAttribute('data-custo'));
         var chapeu = b.getAttribute('data-chapeu');
-        if (estado.avatar.chapeu !== chapeu && custo > 0) {
+        if (custo > 0 && estado.chapeus.indexOf(chapeu) < 0) {
           if (estado.moedas < custo) {
             $('jg-avatar-msg').textContent = 'Faltam moedas do jogo: complete fases para ganhar mais.';
             return;
           }
           estado.moedas -= custo;
+          estado.chapeus.push(chapeu);
         }
         estado.avatar.chapeu = chapeu; salvar(); desenharHud();
         $('jg-avatar-btn').click();
@@ -368,8 +488,8 @@
   });
   $('jg-zerar').addEventListener('click', function () {
     if (!window.confirm('Zerar o progresso do jogo neste aparelho? O progresso dos cursos não é apagado.')) return;
-    estado = { xp: 0, moedas: 0, fases: {}, chefes: {}, dias: [],
-               avatar: { cor: '#0B4F4A', chapeu: '🎓' }, diaria: { data: '', feita: false } };
+    var dono = estado.dono;
+    estado = novoEstado(); estado.dono = dono;
     salvar(); desenharHud(); desenharMundos();
     $('jg-mapa-secao').hidden = true; $('jg-missao').hidden = true;
   });
@@ -377,6 +497,7 @@
   /* ---------- entrada ---------- */
   desenharHud();
   desenharMundos();
+  baixar();
   var hash = location.hash || '';
   var mf = hash.match(/fase=([a-z0-9-]+)/);
   var mm = hash.match(/mundo=([a-z0-9-]+)/);

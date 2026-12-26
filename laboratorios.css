@@ -81,3 +81,12 @@ body.jogo-dificil .pc-badge{display:none}
 .pc-slot.pc-encaixada{animation:pc-encaixa .35s ease}
 @keyframes pc-encaixa{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.pc-ventoinha.girando,.pc-led,.pc-slot.pc-encaixada{animation:none}}
+
+/* v7.9: nada estoura a largura do celular */
+.wrap select,.wrap input[type=search],.wrap input[type=range]{max-width:100%;box-sizing:border-box}
+.wrap label{max-width:100%}
+.wrap section,.wrap .card{min-width:0}
+.lab-editor-wrap,.lab-previa,.lab-console{max-width:100%;min-width:0;box-sizing:border-box}
+pre.pr-codigo{white-space:pre-wrap;word-break:break-word}
+.btn:disabled,.btn2:disabled{opacity:.55;cursor:not-allowed}
+.wrap code{overflow-wrap:anywhere}

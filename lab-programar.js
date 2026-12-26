@@ -31,13 +31,15 @@
     return 'Confira a linha indicada e compare com os exemplos prontos.';
   }
   window.addEventListener('message', function (ev) {
-    if (!ev.data || ev.data.aulapeLab !== true) return;
+    if (!ev.data || ev.data.aulapeLab !== true || ev.source !== previa.contentWindow) return;
+    if (ev.data.tipo === 'pronta') previa.contentWindow.postMessage({ previa: docPendente }, location.origin);
     if (ev.data.tipo === 'log') logWeb(ev.data.texto);
     if (ev.data.tipo === 'erro') {
       logWeb('❌ Erro no seu JavaScript: ' + ev.data.texto);
       logWeb('💡 ' + traduzirErro(ev.data.texto));
     }
   });
+  var docPendente = '', execucoes = 0;
   function executarWeb() {
     if (consoleWeb) consoleWeb.textContent = '';
     var captura = '<scr' + 'ipt>window.onerror=function(m){parent.postMessage({aulapeLab:true,tipo:"erro",texto:String(m)},"*");};' +
@@ -47,7 +49,10 @@
       '<meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<style>' + edCss.value + '</style></head><body>' + edHtml.value + captura +
       '<scr' + 'ipt>try{' + edJs.value + '}catch(e){parent.postMessage({aulapeLab:true,tipo:"erro",texto:String(e&&e.message?e.message:e)},"*");}</scr' + 'ipt></body></html>';
-    previa.srcdoc = doc;
+    /* a prévia é uma página separada e isolada: o srcdoc herdava a política
+       de segurança desta página, que bloqueava o JavaScript do aluno */
+    docPendente = doc;
+    previa.src = 'previa.html?n=' + (++execucoes);
     salvarRascunho();
   }
   document.querySelectorAll('[data-previa-tamanho]').forEach(function (b) {
