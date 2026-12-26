@@ -193,7 +193,8 @@
     var botoes = el('div', 'rb-botoes');
     [['Fazer simulado grátis', './simulados/'],
      ['Aulas práticas', './pratica/'],
-     ['Laboratórios: programar, montar e formatar PC', './laboratorios/']].forEach(function (b, i) {
+     ['Laboratórios: programar, montar e formatar PC', './laboratorios/'],
+     ['🗺️ Jornada aulape: jogo com os 127 cursos', './jogo/']].forEach(function (b, i) {
       var a = el('a', i === 0 ? 'rb-btn' : 'rb-btn2', b[0]);
       a.href = b[1];
       botoes.appendChild(a);

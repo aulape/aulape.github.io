@@ -1,0 +1,48 @@
+:root{--fundo:#FFF8EC;--cartao:#fff;--texto:#173A36;--suave:#4b6660;--borda:#d9e4df;--petroleo:#0B4F4A;--coral:#E4572E;--coral-texto:#B93A17;--mostarda:#E9B44C}
+body.escuro{--fundo:#05201C;--cartao:#0A2E29;--texto:#FFF8EC;--suave:#b9d2ca;--borda:#1d4a44;--petroleo:#8FE3C8;--coral-texto:#ffb59d}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);font-size:17px;line-height:1.5}
+a{color:var(--coral-texto)}
+.jg-topo{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;padding:.7rem 1rem;background:var(--cartao);border-bottom:2px solid var(--borda);position:sticky;top:0;z-index:5}
+.jg-logo{font-size:1.5rem;font-weight:900;color:var(--petroleo);text-decoration:none}
+.jg-logo span{color:var(--coral)}
+.jg-topo nav{display:flex;gap:.9rem;flex-wrap:wrap;align-items:center}
+.jg-topo nav a{font-weight:700;text-decoration:none}
+button{font:inherit;font-weight:700;border:2px solid var(--petroleo);background:var(--cartao);color:var(--texto);border-radius:.8rem;padding:.55rem .9rem;cursor:pointer;min-height:48px}
+button:hover,button:focus-visible{outline:3px solid var(--mostarda);outline-offset:2px}
+.jg-main{max-width:980px;margin:0 auto;padding:1rem}
+.jg-hero{background:var(--cartao);border:2px solid var(--borda);border-radius:1.2rem;padding:1.1rem;margin-bottom:1.2rem}
+.jg-hero h1{margin:.1rem 0 .4rem;font-size:2rem}
+.jg-hud{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
+.jg-hud .jg-chip{background:var(--fundo);border:2px solid var(--borda);border-radius:999px;padding:.35rem .8rem;font-weight:800}
+.jg-barra{height:14px;background:var(--borda);border-radius:999px;overflow:hidden;flex:1 1 160px;align-self:center}
+.jg-barra i{display:block;height:100%;background:linear-gradient(90deg,var(--petroleo),var(--mostarda));transition:width .4s}
+.jg-avatar{font-size:2.2rem;line-height:1}
+.jg-acoes{display:flex;flex-wrap:wrap;gap:.5rem}
+.jg-mundos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.8rem}
+.jg-mundo{text-align:left;border-radius:1.1rem;padding:1rem;color:#fff;border:0;min-height:150px;display:flex;flex-direction:column;gap:.3rem}
+.jg-mundo .jg-mundo-icone{font-size:2rem}
+.jg-mundo strong{font-size:1.15rem}
+.jg-mundo small{opacity:.95}
+.jg-mundo .jg-mundo-barra{height:10px;background:rgba(255,255,255,.35);border-radius:999px;overflow:hidden;margin-top:auto}
+.jg-mundo .jg-mundo-barra i{display:block;height:100%;background:#fff}
+.jg-caminho{display:flex;flex-direction:column;gap:.55rem;margin:1rem 0}
+.jg-fase{display:flex;gap:.8rem;align-items:center;text-align:left;width:min(560px,100%);border-radius:1rem;padding:.7rem .9rem;background:var(--cartao)}
+.jg-fase:nth-child(even){align-self:flex-end}
+.jg-fase .jg-no{flex:0 0 auto;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;background:var(--fundo);border:3px solid var(--borda)}
+.jg-fase.feita .jg-no{border-color:var(--mostarda);background:#fff3d6;color:#173A36}
+.jg-fase small{display:block;color:var(--suave);font-weight:600}
+.jg-fase .jg-estrelas{color:#d9930d;letter-spacing:.1em}
+.jg-chefe{border:3px dashed var(--coral);background:var(--cartao)}
+#jg-missao{background:var(--cartao);border:3px solid var(--mostarda);border-radius:1.2rem;padding:1.1rem;margin:1.2rem 0}
+.jg-opcoes{display:grid;gap:.6rem;margin:.8rem 0}
+.jg-opcao{text-align:left;min-height:56px;font-size:1.05rem}
+.jg-opcao.certa{background:#d9f2e3;border-color:#1c7c4d;color:#0c3b24}
+.jg-opcao.errada{background:#fde3da;border-color:#b93a17;color:#5c1d0c}
+.jg-feedback{border-radius:.8rem;padding:.8rem;background:var(--fundo);border:2px solid var(--borda)}
+.jg-cores{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0}
+.jg-cor{width:52px;height:52px;border-radius:50%;border:3px solid var(--borda);padding:0}
+.jg-cor[aria-pressed="true"]{border-color:var(--coral);outline:3px solid var(--mostarda)}
+.jg-rodape{max-width:980px;margin:0 auto;padding:1rem;color:var(--suave);font-size:.95rem}
+@media (max-width:480px){.jg-hero h1{font-size:1.6rem}.jg-fase{width:100%}}
+@media (prefers-reduced-motion:reduce){.jg-barra i{transition:none}}

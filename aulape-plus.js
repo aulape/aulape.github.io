@@ -245,7 +245,7 @@
     $$('header span, header div, header p, header strong').forEach(function (n) {
       if (n.children.length) return;
       if (n.textContent && /v[67]\.\d+/.test(n.textContent)) {
-        n.textContent = n.textContent.replace(/v[67]\.\d+ • \d+ Cursos/g, 'v7.6 • 100+ Cursos').replace(/v[67]\.0/g, 'v7.5');
+        n.textContent = n.textContent.replace(/v[67]\.\d+ • \d+ Cursos/g, 'v7.8 • 100+ Cursos').replace(/v[67]\.0/g, 'v7.5');
       }
     });
   }
@@ -915,7 +915,7 @@
 
   /* API mínima p/ depuração/coordenador (sem dados sensíveis). */
   window.AulaPEPlus = {
-    versao: '7.6',
+    versao: '7.8',
     cursos: function () { return CURSOS.slice(); },
     certificados: certsLocais,
     sincronizar: sincronizar
@@ -956,9 +956,9 @@
     document.querySelectorAll('span,p,h3,div,strong').forEach(function (el) {
       if (el.children.length) return;
       var t = el.textContent;
-      var n = t.replace(/AulaPE v6(\.0)?/g, 'aulape v7.6')
-               .replace(/aulape v7(?!\.6)/gi, 'aulape v7.6')
-               .replace(/v[67]\.\d+ • \d+ Cursos/g, 'v7.6 • 100+ Cursos')
+      var n = t.replace(/AulaPE v6(\.0)?/g, 'aulape v7.8')
+               .replace(/aulape v7(?!\.8)/gi, 'aulape v7.8')
+               .replace(/v[67]\.\d+ • \d+ Cursos/g, 'v7.8 • 100+ Cursos')
                .replace('Avaliação (3 Perguntas)', 'Avaliação (5 Perguntas sorteadas)')
                .replace(/(Melhor pontuação: \d+)\/\d+/, '$1/5')
                .replace(/(Aprovado \(\d+)\/\d+(\))/, '$1/5$2');

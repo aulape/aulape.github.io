@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jornada aulape — jogo com os 127 cursos gratuitos</title>
+<meta name="description" content="Jogue a Jornada aulape: mapa com 9 mundos e 127 fases, uma para cada curso gratuito da aulape, com missões, XP, estrelas, chefões e medalhas. Sem cadastro para jogar.">
+<link rel="canonical" href="https://aulape.github.io/jogo/">
+<link rel="icon" href="../favicon.ico">
+<meta property="og:title" content="Jornada aulape — jogo com os 127 cursos">
+<meta property="og:description" content="9 mundos, 127 fases, missões com perguntas reais dos cursos, XP e medalhas. Grátis, sem cadastro para jogar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aulape.github.io/jogo/">
+<meta property="og:image" content="https://aulape.github.io/og-image.png">
+<link rel="stylesheet" href="./jogo.css?v=7.8">
+</head>
+<body>
+<header class="jg-topo">
+  <a class="jg-logo" href="../">aula<span>pe</span></a>
+  <nav aria-label="Navegação">
+    <a href="../cursos/">Cursos</a>
+    <a href="../laboratorios/">Laboratórios</a>
+    <a href="../simulados/">Simulados</a>
+    <button type="button" id="jg-tema" aria-label="Alternar tema claro e escuro">🌙 Tema</button>
+  </nav>
+</header>
+<main class="jg-main">
+  <section class="jg-hero">
+    <h1>🗺️ Jornada aulape</h1>
+    <p>O jogo com <strong>todos os 127 cursos</strong> da aulape: 9 mundos, uma fase para cada curso,
+    missões com perguntas reais, chefões de mundo, XP, estrelas e medalhas.
+    Moedas são só do jogo — sem dinheiro real, sem compra e sem prêmio. Jogue sem cadastro;
+    o progresso fica neste aparelho e, logado, acompanha sua conta quando a sincronização estiver ativa.</p>
+    <div class="jg-hud" id="jg-hud" aria-live="polite"></div>
+    <div class="jg-acoes">
+      <button type="button" id="jg-avatar-btn">🧑 Personalizar personagem</button>
+      <button type="button" id="jg-conquistas-btn">🏅 Conquistas</button>
+      <button type="button" id="jg-zerar">↩️ Zerar progresso do jogo</button>
+    </div>
+    <div id="jg-painel-extra"></div>
+  </section>
+  <section aria-label="Mundos do jogo">
+    <h2>Escolha um mundo</h2>
+    <div class="jg-mundos" id="jg-mundos"></div>
+  </section>
+  <section id="jg-mapa-secao" aria-label="Mapa de fases" hidden>
+    <h2 id="jg-mapa-titulo"></h2>
+    <p id="jg-mapa-sub"></p>
+    <div class="jg-caminho" id="jg-caminho"></div>
+  </section>
+  <section id="jg-missao" aria-label="Missão" hidden></section>
+</main>
+<footer class="jg-rodape">
+  <p><a href="../">aulape</a> · cursos livres gratuitos com certificado ·
+  <a href="../cursos-gratuitos/">cursos gratuitos</a> ·
+  <a href="../sobre/">sobre</a> · <a href="../privacidade/">privacidade</a></p>
+  <p>As perguntas das missões vêm do banco real de cada curso. Errar ensina: leia a explicação e tente de novo, sem tempo obrigatório.</p>
+</footer>
+<script src="./dados-mapa.js?v=7.8"></script>
+<script src="./jogo.js?v=7.8"></script>
+</body>
+</html>

@@ -39,3 +39,45 @@
 .fmt-desktop{background:linear-gradient(160deg,#0B4F4A,#083F3A);color:#FFF8EC;min-height:150px}
 .fmt-barra{height:22px;border:1px solid var(--bd);border-radius:999px;overflow:hidden;background:var(--bg)}
 .fmt-barra-fill{height:100%;background:#E4572E;transition:width .5s ease}
+
+/* v7.7 — usabilidade montar PC + melhorias dos labs */
+.pc-passo{font-size:1.12rem;line-height:1.5;border:2px solid var(--ac);background:var(--card);border-radius:14px;padding:14px 16px;margin:12px 0}
+.pc-barra{height:16px;border:1px solid var(--bd);border-radius:999px;overflow:hidden;background:var(--bg);margin:8px 0}
+.pc-barra-fill{height:100%;width:0;background:#0B4F4A;transition:width .4s ease}
+.pc-ajuda .btn2{min-height:56px;font-size:1rem}
+.pc-peca{font-size:1.05rem;padding:16px 18px;min-height:60px}
+.pc-peca.pc-da-vez{border-color:#E4572E;outline:3px solid #E4572E}
+.pc-badge{background:#E4572E;color:#fff;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800}
+.pc-checklist{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;font-size:.95rem}
+.pc-check{border:1px solid var(--bd);border-radius:999px;padding:6px 12px;background:var(--card)}
+.pc-check.ok{border-color:#6ee7b7;font-weight:700}
+.pc-slot.pc-alvo rect{animation:pc-pulsa 1.1s ease-in-out infinite}
+.pc-slot.pc-alvo-forte rect{animation:pc-pulsa .55s ease-in-out infinite}
+@keyframes pc-pulsa{0%,100%{stroke-width:3}50%{stroke-width:8}}
+@media (prefers-reduced-motion:reduce){.pc-slot.pc-alvo rect,.pc-slot.pc-alvo-forte rect{animation:none;stroke-width:6}}
+.lab-tag{border:1px solid var(--bd);border-radius:999px;padding:4px 12px;background:var(--bg);font-size:.9rem;font-weight:700}
+.lab-meta{display:flex;flex-wrap:wrap;gap:6px}
+.v77-campo{display:block;margin:8px 0}
+.v77-codigo{background:#0B2E2A;color:#EAF6F0;border-radius:12px;padding:12px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.v77-linha{padding:2px 8px;border-radius:6px}
+.v77-linha span{color:#7FA8A0;margin-right:8px}
+.v77-linha.atual{background:#E4572E;color:#fff;font-weight:700}
+.v77-linha.atual span{color:#fff}
+.v77-dual-barra{display:flex;height:52px;border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin:10px 0;font-weight:800}
+.v77-dual-win{background:#0B4F4A;color:#FFF8EC;display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;white-space:nowrap}
+.v77-dual-lin{background:#E9B44C;color:#173A36;display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;white-space:nowrap}
+@media (prefers-color-scheme:dark){.pc-barra-fill{background:#8FE3C8}}
+body.jogo-normal .pc-slot.pc-alvo rect{animation-duration:2.2s}
+body.jogo-dificil .pc-slot.pc-alvo rect{animation:none;stroke-width:3}
+body.jogo-dificil .pc-badge{display:none}
+.v77-confete{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.v77-confete span{position:absolute;top:-14px;width:10px;height:16px;border-radius:3px;animation:v77-cai 2.6s ease-in forwards}
+@keyframes v77-cai{to{transform:translateY(110vh) rotate(540deg);opacity:.15}}
+@media (prefers-reduced-motion:reduce){.v77-confete{display:none}}
+.pc-ventoinha.girando{animation:pc-gira 0.9s linear infinite}
+@keyframes pc-gira{to{transform:rotate(360deg)}}
+.pc-led{animation:pc-led-pulsa 1.6s ease-in-out infinite}
+@keyframes pc-led-pulsa{0%,100%{opacity:.45}50%{opacity:1}}
+.pc-slot.pc-encaixada{animation:pc-encaixa .35s ease}
+@keyframes pc-encaixa{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.pc-ventoinha.girando,.pc-led,.pc-slot.pc-encaixada{animation:none}}
