@@ -1,0 +1,21 @@
+name: publicar-pacote
+on:
+  push:
+    paths: ['aulape-*-publicar.zip']
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar pacote por cima do site
+        run: |
+          for z in aulape-*-publicar.zip; do unzip -o "$z"; rm "$z"; done
+      - name: Commitar
+        run: |
+          git config user.name "aulape-bot"
+          git config user.email "aulape-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "aulape: publicar pacote (laboratorios jogo v7.7 / atualizacoes)" || echo "nada para commitar"
+          git push
